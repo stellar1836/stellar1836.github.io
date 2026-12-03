@@ -80,6 +80,8 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system
 .pbar{background:#ff5fa8;color:#fff;font-size:20px;letter-spacing:.06em}
 .wht{background:#fff;border:4px solid #222;color:#222}
 .blank{width:46%;height:46%;border-radius:4px;background:#d9d9de}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:26px;margin-top:2px;text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:22px;line-height:26px;color:var(--hot);text-shadow:0 0 10px var(--hot)}
+.lcd.aka{box-shadow:inset 0 0 0 2px var(--hot),inset 0 0 40px rgba(255,45,67,.45)}
 .ulamp{height:6px;border-radius:3px;background:#2a2a30;margin:8px 20%}
 .ulamp.rainbow{background:linear-gradient(90deg,#ff3b30,#ffb020,#ffe14d,#3ddc84,#3aa0ff,#a46bff);box-shadow:0 0 14px #ffe14d;animation:rb .6s linear infinite}
 @keyframes rb{50%{filter:brightness(1.5)}}
@@ -131,6 +133,7 @@ kbd{background:#2c2c33;border-radius:4px;padding:0 5px;font-size:12px}
     <div class="slash" id="slash"><i></i><i></i><i></i></div>
   </div>
   <span id="gtag" hidden></span><div style="height:12px"></div>
+  <div class="nav" id="nav"><span></span><span></span><span></span></div>
   <div class="win3" id="win3"></div>
   <div class="ulamp" id="ulamp"></div>
   <div class="stops">
@@ -185,6 +188,7 @@ const CFG={
   tablePick:[['A',71.9],['B',10.9],['C',9.4],['D',4.7],['E',3.1]],
   superTable:[300,500,1000,2000,3000], kyokuTable:[2000,'ENDING'],
   pushRed:.5,
+  akaCherry:1/2.6, akaStrong:.1,  /* 赤状態の押し順チェリー確率と、そのうち強チェリーの割合 */
   bellGase:.2,  /* ハズレ時に上段ベルテンパイ（ガセ）を見せる割合 */
   repGase:.1,   /* ハズレ時に中段リプテンパイ（リプ外れ）を見せる割合 */
   /* 白発光：昇格期待度90%、雷：77%（3・4段目の実戦値）になるよう外れ側を逆算 */
@@ -246,7 +250,9 @@ function score(i,w){
     /* 左の赤はチェリー代用：チェリーと同じ扱い（赤揃いだけは赤を使う） */
     const isCh=c=>c==='C'||c==='K';
     const rows=[0,1,2].filter(r=>isCh(w[r]));
-    if(!CHERRY.includes(S.flag)){if(S.flag==='hos'?w.includes('C'):rows.length)s-=300}
+    if(!CHERRY.includes(S.flag)){if(S.flag==='hos'?w.includes('C'):rows.length)s-=600}
+    if(CHERRY.includes(S.flag)&&!rows.length)s-=200;  /* チェリー系は左に必ずチェリー（赤） */
+    if(S.flag==='sch'&&!w.includes('C'))s-=100;  /* 強チェは本物のチェリーで チェリー・赤・赤 */
     else{const need=S.flag==='cch'?[1]:[2];if(rows.some(r=>need.includes(r)))s+=50;if(rows.some(r=>!need.includes(r)))s-=40;if(need.some(r=>w[r]==='C'))s+=5}
     if(w[0]==='S'&&!RAREALL.includes(S.flag))s-=300;
     if(isCh(w[2])&&!['wch','sch'].includes(S.flag)&&!(S.flag==='hos'&&w[2]==='K'))s-=300;
@@ -266,6 +272,7 @@ function chooseSlip(i,base){
 }
 function pressStop(i,force){
   const r=reel[i];if(r.state!=='spin'||performance.now()<S.lockUntil)return;
+  if(S.nav&&S.navOk&&S.nav[S.order.length]!==i){S.navOk=false;S.flag='xmiss'}  /* 押し順ミス：チェリーは取りこぼし */
   const fl=Math.floor(r.f),base=force===undefined?fl:fl-mod(fl-force,N);const bk=chooseSlip(i,base);
   r.target=base-bk;r.state='stopping';S.grid[i]=windowAt(i,r.target);S.order.push(i);
   $('s'+i).disabled=true;
@@ -282,7 +289,7 @@ function setKind(k){S.kind=k;$('lcd').classList.remove('super','kyoku');if(k!=='
 
 /* flow */
 function startBites(){
-  S.phase='play';S.g=0;S.stage=1;S.table=pick(CFG.tablePick);S.bet=true;S.pending=null;setLbl();  /* 突入ボタン＝1G目のBETも兼ねる */
+  S.phase='play';S.aka=false;S.nav=null;S.g=0;S.stage=1;S.table=pick(CFG.tablePick);S.bet=true;S.pending=null;setLbl();  /* 突入ボタン＝1G目のBETも兼ねる */
   setKind($('start').value);buildLadder();
   $('lcd').className='lcd'+(S.kind!=='normal'?' '+S.kind:'');
   /* テーブルは突入（最初のMAX BET）の瞬間に抽選して告知 */
@@ -294,6 +301,10 @@ function lever(){
   if(!S.bet){doBet();return}
   S.bet=false;setLbl();
   S.flag=drawFlag();S.order=[];S.grid=[null,null,null];S.pushed=false;S.gase=S.flag==='haz'&&Math.random()<CFG.bellGase;S.rgase=S.flag==='haz'&&!S.gase&&Math.random()<CFG.repGase/(1-CFG.bellGase);
+  /* 赤状態（元の赤状態）：1/2.6で押し順チェリー。ナビどおりに押せばチェリー（1割は強チェリー） */
+  S.realFlag=null;S.nav=null;S.navOk=true;
+  if(S.aka&&Math.random()<CFG.akaCherry){S.realFlag='och';S.flag=Math.random()<CFG.akaStrong?'sch':'wch';S.gase=S.rgase=false;S.nav=[0,1,2].sort(()=>Math.random()-.5)}
+  showNav();
   S.step=isSmall(S.flag)?climb(S.flag):0;
   $('ulamp').className='ulamp';$('gugu').className='gugu';
   const mode=$('mode').value,big2=S.step==='max'||S.step>=2;
@@ -307,7 +318,7 @@ function lever(){
     else if(R()<(sm?CFG.whiteHit:missRate(CFG.whiteHit,CFG.whiteExp))){fx('white');S.lockUntil=performance.now()+CFG.whiteMs;setTimeout(()=>W3.classList.remove('white'),CFG.whiteMs)}
     else if(R()<(sm?CFG.thunderHit:missRate(CFG.thunderHit,CFG.thunderExp)))fx('thunder');
   }
-  sub('');phase(`${S.g+1}G目`);
+  sub('');phase(`${S.g+1}G目`+(S.aka?'　赤状態':''));
   reel.forEach((r,i)=>{r.state='spin';$('s'+i).disabled=S.lockUntil>0});
   if(S.lockUntil)setTimeout(()=>{reel.forEach((r,i)=>{if(r.state==='spin')$('s'+i).disabled=false})},CFG.whiteMs);
 }
@@ -319,6 +330,7 @@ function doBet(){
   else if(p==='retry'){const b=$('big');b.textContent='RETRY';b.classList.remove('pop','slide');void b.offsetWidth;b.classList.add('slide');sub('報酬ランク引き継ぎ')}
 }
 /* 発光系は時間で必ず消す（アニメが止まる環境でも白いまま残らないように） */
+function showNav(clear){const n=$('nav');[...n.children].forEach((sp,k)=>{sp.textContent=!clear&&S.nav?'①②③'[S.nav.indexOf(k)]:''})}
 function fx(c){W3.classList.remove(c);void W3.offsetWidth;W3.classList.add(c);setTimeout(()=>W3.classList.remove(c),c==='white'?CFG.whiteMs:650)}
 function push(){
   if(S.pushed||!reel.some(r=>r.state==='spin')||S.order.length)return;
@@ -327,7 +339,10 @@ function push(){
 function stopped(){
   W3.classList.remove('vib','zoom','nega','thunder','white');
   if(S.flag==='cmA'||S.flag==='cmB')fx('rflash');
-  const dbg=$('dbg').checked?NAME[S.flag]:'';
+  showNav(true);
+  if(S.realFlag==='och'&&!S.navOk){big('取りこぼし',true);sub('押し順ミス…チェリーを取りこぼした');S.g++;gtag();return}
+  if(S.flag==='krep'&&!S.aka){S.aka=true;$('lcd').classList.add('aka');setTimeout(()=>sub('赤状態突入！押し順チェリーのチャンス'),700)}
+  const dbg=$('dbg').checked?(S.realFlag==='och'?'押し順':'')+NAME[S.flag]:'';
   S.busy=true;
   if(isSmall(S.flag)){
     const top=topOf(S),from=Math.min(S.stage,top),to=S.step==='max'?top:Math.min(top,from+S.step);
@@ -416,7 +431,7 @@ function bestBase(i){
   }
   return best;
 }
-function stopOrder(){return [0,1,2]}
+function stopOrder(){return S.nav&&S.navOk?S.nav:[0,1,2]}
 /* スペース：リール回転中なら次のリールを止める（逆押し時は右から）、止まっていればMAX BET／レバー */
 function spaceKey(){const i=stopOrder().find(j=>reel[j].state==='spin');if(i!==undefined)pressStop(i);else lever()}
 function autoStop(){
