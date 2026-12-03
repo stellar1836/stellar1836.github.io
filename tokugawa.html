@@ -357,8 +357,8 @@ reel.forEach(draw);requestAnimationFrame(loop);
 
 /* シミュレーション */
 function simOnce(){let g=CFG.startG,used=0,add=0,bb=0;while(g>0){g--;used++;const f=drawFlag();if(f==='ao')bb++;else if(RARE.includes(f)){const s=STRONG.includes(f);add+=pick(s?CFG.addS:CFG.addW);g+=pick(s?CFG.gS:CFG.gW)}}return{add,bb,used}}
-$('sim').onclick=()=>{const n=100000;let a=0,b=0,u=0;for(let i=0;i<n;i++){const r=simOnce();a+=r.add;b+=r.bb;u+=r.used}
-  $('simOut').textContent=`平均上乗せ ${Math.round(a/n)}枚　平均${(u/n).toFixed(1)}G　徳川BB ${(b/n).toFixed(3)}回`};
+$('sim').onclick=()=>{const n=100000;let a=0,b=0,u=0;for(let i=0;i<n;i++){const r=simOnce();a+=r.add;if(r.bb>0)b++;u+=r.used}
+  $('simOut').textContent=`平均上乗せ ${Math.round(a/n)}枚　平均${(u/n).toFixed(1)}G　徳川BB成功率 ${(b/n*100).toFixed(2)}%`};
 
 $('lever').onclick=lever;$('frzTest').onclick=freeze;$('frz').onclick=()=>{$('frz').classList.remove('on');S.busy=false};
 
