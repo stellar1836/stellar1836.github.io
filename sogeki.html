@@ -177,7 +177,7 @@ kbd{background:#333a44;border-radius:4px;padding:0 5px;font-size:12px}
   </div>
   <div class="box">
     <h2>遊び方</h2>
-    <ul class="note"><li>エピソード4Gで小役を引くとサークルが増える（見えるのは最終ゲームだけ）。</li><li>最終ゲームでサークル内にバレットが止まれば勝利。レア役でも勝利。</li><li>ジャッジゲームのレバー後、第1停止前にPUSHかTRIGGERで告知を狙える。</li><li>紫7をビタ押しすると…？</li><li>操作：<kbd>Space</kbd> MAX BET→レバー→順に停止／<kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd> 停止／「ビタ押しアシスト」で目押しを自動化</li></ul>
+    <ul class="note"><li>エピソード4Gで小役を引くとサークルが増える（見えるのは最終ゲームだけ）。</li><li>最終ゲームでサークル内にバレットが止まれば勝利。レア役でも勝利。</li><li>ジャッジゲームのレバー後、第1停止前にPUSHかTRIGGERで告知を狙える。</li><li>紫7をビタ押しすると…？</li><li>操作：<kbd>Space</kbd> MAX BET→レバー→順に停止／<kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd> 停止／「ビタ押しアシスト」で目押しを自動化</li><li><a href="./guide-sogeki.html" style="color:inherit">詳しい解説を読む →</a></li></ul>
   </div>
 </div>
 </div>
@@ -316,6 +316,8 @@ function pressStop(i,force){
   if(i===0&&['bB','bE','sB'].includes(S.flag)&&[8,9,10,12].includes(t0)){bk=mod(t0-8,N);if(t0===12&&S.phase==='judge')r.fx='quote'}
   r.target=base-bk;r.state='stopping';
   S.grid[i]=windowAt(i,r.target);S.order.push(i);
+  /* 最終ゲームのレア役突破：最終停止を押した瞬間にTHE END＋SE */
+  if(S.phase==='judge'&&S.order.length===3&&S.res&&S.res.win&&RARE.includes(S.flag)&&!S.endShown){S.endShown=true;S.rareEnd=true;theEnd(S.trig?'end':'lend');se(S.trigOk?'bullet':'rifle')}
   $('s'+i).disabled=true;
 }
 
@@ -329,7 +331,7 @@ function lever(){
   if(reel.some(r=>r.state!=='stop'))return;
   if(!S.bet){S.bet=true;setLbl();return}
   S.bet=false;setLbl();
-  S.flag=keyU?'bB':drawFlag();S.order=[];  /* 隠しコマンド：U押しながらレバーでバレット目B */S.grid=[null,null,null];S.told=false;S.trig=false;S.trigOk=false;S.endShown=false;S.nav=null;
+  S.flag=keyU?'bB':drawFlag();S.order=[];  /* 隠しコマンド：U押しながらレバーでバレット目B */S.grid=[null,null,null];S.told=false;S.trig=false;S.trigOk=false;S.endShown=false;S.rareEnd=false;S.nav=null;
   $('lamp').className='lamp';
   if(S.phase==='judge'){S.res=judge(S.flag,S.circles);if(S.sure)S.res.win=true;sub('PUSH か TRIGGER で狙え')}
   else sub('');
@@ -432,7 +434,7 @@ $('quote').onclick=()=>$('quote').classList.remove('on');
 function shakeIfHit(r){
   if(S.phase!=='judge'||!S.grid[r.i])return;
   const hit=[0,1].some(row=>{const id='lcr'[r.i]+row,c=S.grid[r.i][row];return S.circles.includes(id)&&(c==='T'||(isBon(c)&&S.res&&S.res.bonus))});
-  if(hit){r.el.classList.remove('shake');void r.el.offsetWidth;r.el.classList.add('shake');se(S.trigOk?'bullet':'rifle');  /* トリガー成功済みならもう1つのSE、未成功ならライフル音 */
+  if(hit){r.el.classList.remove('shake');void r.el.offsetWidth;r.el.classList.add('shake');if(!S.rareEnd)se(S.trigOk?'bullet':'rifle');  /* トリガー成功済みならもう1つのSE、未成功ならライフル音 */
     if(!S.endShown){S.endShown=true;theEnd(S.trig?'end':'lend')}}
 }
 /* 効果音（トリガー成功・サークル内バレット停止） */
@@ -489,5 +491,5 @@ addEventListener('keydown',e=>{
 }
 </script>
 
-<footer class="sitefoot"><p>本作は実在の遊技機を参考にした無料のファンメイド・シミュレーターで、各メーカー・権利者とは関係ありません。メダル・景品・換金は一切ありません。</p><p><a href="./index.html">トップ</a><a href="./about.html">運営者情報・お問い合わせ</a><a href="./privacy.html">プライバシーポリシー</a></p></footer>
+<footer class="sitefoot"><p>本作は実在の遊技機を参考にした無料のファンメイド・シミュレーターで、各メーカー・権利者とは関係ありません。メダル・景品・換金は一切ありません。</p><p><a href="./index.html">トップ</a><a href="./guide.html">解説</a><a href="./about.html">運営者情報・お問い合わせ</a><a href="./privacy.html">プライバシーポリシー</a></p></footer>
 </body></html>
