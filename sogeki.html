@@ -452,7 +452,8 @@ function quote(){
 
 /* ビタ押しアシスト：1ボタンで1リールずつ、その役の最良の位置で止める */
 function bestBase(i){
-    if(i===0&&['bB','bE','sB'].includes(S.flag))return 12;  /* 紫7ビタ */
+    /* 緑7を上段に止められる押し位置（8・9・10・紫7ビタの12）のうち、一番早く来る位置で止める */
+    if(i===0&&['bB','bE','sB'].includes(S.flag)){const fl=Math.floor(reel[0].f);return [12,10,9,8].reduce((a,b)=>mod(fl-b,N)<mod(fl-a,N)?b:a)}
   const keep=S.grid[i],rest=[0,1,2].filter(j=>j!==i&&!S.grid[j]),fl=Math.floor(reel[i].f);let best=0,bv=-1e9;
   for(let b=0;b<N;b++){
     let k=chooseSlip(i,b);

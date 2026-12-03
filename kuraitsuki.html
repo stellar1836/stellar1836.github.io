@@ -300,7 +300,7 @@ function lever(){
   if(reel.some(r=>r.state!=='stop')||S.busy)return;
   if(!S.bet){doBet();return}
   S.bet=false;setLbl();
-  S.flag=drawFlag();S.order=[];S.grid=[null,null,null];S.pushed=false;S.gase=S.flag==='haz'&&Math.random()<CFG.bellGase;S.rgase=S.flag==='haz'&&!S.gase&&Math.random()<CFG.repGase/(1-CFG.bellGase);
+  S.flag=S.forceKrep?'krep':drawFlag();S.forceKrep=false;$('forceKrep')&&($('forceKrep').textContent='次のゲームで下段リプレイ（試作用）');S.order=[];S.grid=[null,null,null];S.pushed=false;S.gase=S.flag==='haz'&&Math.random()<CFG.bellGase;S.rgase=S.flag==='haz'&&!S.gase&&Math.random()<CFG.repGase/(1-CFG.bellGase);
   /* 赤状態（元の赤状態）：1/2.6で押し順チェリー。ナビどおりに押せばチェリー（1割は強チェリー） */
   S.realFlag=null;S.nav=null;S.navOk=true;
   if(S.aka&&Math.random()<CFG.akaCherry){S.realFlag='och';S.flag=Math.random()<CFG.akaStrong?'sch':'wch';S.gase=S.rgase=false;S.nav=[0,1,2].sort(()=>Math.random()-.5)}
@@ -416,7 +416,8 @@ $('sim').onclick=()=>{const n=100000;let sum=0,cnt=0,end=0,sup=0;
   for(let i=0;i<n;i++){const r=simOnce();if(r.kind!=='normal')sup++;if(r.amt===null)end++;else{sum+=r.amt;cnt++}}
   $('simOut').textContent=`平均 ${Math.round(sum/cnt)}枚`};
 
-$('lever').onclick=lever;$('push').onclick=push;
+$('lever').onclick=lever;
+if($('forceKrep'))$('forceKrep').onclick=()=>{S.forceKrep=true;$('forceKrep').textContent='セット済み：次のレバーで下段リプレイ'};$('push').onclick=push;
 
 /* ビタ押しアシスト：1ボタンで1リールずつ、その役の最良の位置で止める */
 function bestBase(i){
