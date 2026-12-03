@@ -191,17 +191,17 @@ const CFG={
   whiteHit:.25, whiteExp:.9, thunderHit:.3, thunderExp:.77, negaRare:.35, negaStage4:.15, whiteMs:650,
   speed:20/0.78  /* 0.78秒で1周（20コマ） */
 };
-const NAME={cch:'確定チェリー',hos:'牙揃い',krep:'牙リプレイ',cmA:'チャンス目A',cmB:'チャンス目B',sch:'強チェリー',nbell:'共通斜めベル',sui:'スイカ',wch:'弱チェリー',rep:'リプレイ',bell:'ベル',haz:'ハズレ'};
+const NAME={cch:'確定チェリー',hos:'赤揃い',krep:'赤リプレイ',cmA:'チャンス目A',cmB:'チャンス目B',sch:'強チェリー',nbell:'共通斜めベル',sui:'スイカ',wch:'弱チェリー',rep:'リプレイ',bell:'ベル',haz:'ハズレ'};
 const WEAK=['wch','sui','krep'],STRONG=['sch','cmA','cmB'],MAXR=['cch','hos'],CHERRY=['wch','sch','cch'];
 const isSmall=f=>f!=='haz';
 const RAREALL=['wch','sui','krep','sch','cmA','cmB','cch','hos'];
 const missRate=(hit,exp)=>hit*SMALL*(1/exp-1)/(1-SMALL);
 const climb=f=>MAXR.includes(f)?'max':STRONG.includes(f)?2:WEAK.includes(f)?(Math.random()<.5?2:1):1;
 
-/* 実機配列（20コマ）B ベル R リプ W 白7 C チェリー S スイカ X 黒BAR P ピンクBAR K 牙 Z ブランク */
+/* 実機配列（20コマ）B ベル R リプ W 白7 C チェリー S スイカ X 黒BAR P ピンクBAR K 赤 Z ブランク */
 const REELS=['BRWCSBRXCSBRPKSBRZCS','BCWRKBSXRKBSPRKBCZRK','SKWRBSKXRBSKPRBSKZRB'].map(s=>s.split(''));
 const N=20,LINES=[[0,0,0],[1,1,1],[2,2,2],[0,1,2],[2,1,0]];
-const SYM={B:['emo','🟨'],R:['emo','🟦'],C:['emo','🟥'],S:['emo','🟩'],X:['w7 bar','BAR'],P:['w7 pbar','BAR'],W:['w7 wht','7'],K:['kaku','牙'],Z:['blank','']};
+const SYM={B:['emo','🟨'],R:['emo','🟦'],C:['emo','🟥'],S:['emo','🟩'],X:['w7 bar','BAR'],P:['w7 pbar','BAR'],W:['w7 wht','7'],K:['kaku','赤'],Z:['blank','']};
 const WANT={rep:{seq:'RRR',lines:[1]},krep:{seq:'RRR',lines:[2]},bell:{seq:'BBB',lines:[0]},nbell:{seq:'BBB',lines:[3]},
   sui:{seq:'SSS',lines:[3]},cmA:{seq:'RRS',lines:[1]},cmB:{seq:'RRS',lines:[1]},hos:{seq:'KKK',lines:[0,1,2]},cch:{seq:'XXX',lines:[0]},sch:{seq:'CKK',lines:[2,4]}};
 const PAY=['RRR','BBB','SSS','KKK','RRS','CKK','XXX','PPP','WWW'];
@@ -243,7 +243,7 @@ function score(i,w){
   /* 中リール中段の7・BARはレア役とリプレイだけ */
   if(i===1&&'WXP'.includes(w[1])&&!(RAREALL.includes(S.flag)||S.flag==='rep'))s-=300;
   if(i===0){
-    /* 左の牙はチェリー代用：チェリーと同じ扱い（牙揃いだけは牙を使う） */
+    /* 左の赤はチェリー代用：チェリーと同じ扱い（赤揃いだけは赤を使う） */
     const isCh=c=>c==='C'||c==='K';
     const rows=[0,1,2].filter(r=>isCh(w[r]));
     if(!CHERRY.includes(S.flag)){if(S.flag==='hos'?w.includes('C'):rows.length)s-=300}
