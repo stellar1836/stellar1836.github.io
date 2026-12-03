@@ -407,14 +407,14 @@ function simOnce(){
   const st={kind:'normal',table:pick(CFG.tablePick)};let stage=1;
   for(let g=0;;g++){
     const f=drawFlag();
-    if(f==='haz'){if(Math.random()<CFG.fallRate)return{amt:tableOf(st)[stage-1],kind:st.kind};continue}
+    if(f==='haz'){if(Math.random()<CFG.fallRate)return{amt:tableOf(st)[stage-1],kind:st.kind,stage};continue}
     const top=topOf(st),c=climb(f);stage=c==='max'?top:Math.min(top,stage+c);
-    if(stage>=top){const v=tableOf(st)[top-1];return{amt:v==='ENDING'?null:v,kind:st.kind}}
+    if(stage>=top){const v=tableOf(st)[top-1];return{amt:v==='ENDING'?null:v,kind:st.kind,stage:top}}
   }
 }
-$('sim').onclick=()=>{const n=100000;let sum=0,cnt=0,end=0,sup=0;
-  for(let i=0;i<n;i++){const r=simOnce();if(r.kind!=='normal')sup++;if(r.amt===null)end++;else{sum+=r.amt;cnt++}}
-  $('simOut').textContent=`平均 ${Math.round(sum/cnt)}枚`};
+$('sim').onclick=()=>{const n=100000;let ss=0;
+  for(let i=0;i<n;i++){ss+=simOnce().stage}
+  $('simOut').textContent=`平均 ${(ss/n).toFixed(2)}段階で終了`};
 
 $('lever').onclick=lever;
 if($('forceKrep'))$('forceKrep').onclick=()=>{S.forceKrep=true;$('forceKrep').textContent='セット済み：次のレバーで下段リプレイ'};$('push').onclick=push;
