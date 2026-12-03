@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>喰らいつきゾーン｜打ちどころスロット</title>
+<meta name="description" content="小役で報酬のはしごを駆け上がれ。ハズレは80%で終了、20%でリトライ。">
+<meta property="og:title" content="喰らいつきゾーン｜打ちどころスロット">
+<meta property="og:description" content="小役で報酬のはしごを駆け上がれ。ハズレは80%で終了、20%でリトライ。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.sitebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(3vw,12px);font:14px system-ui,sans-serif;color:#cfd3dc;background:rgba(0,0,0,.35)}.sitebar a{color:inherit;text-decoration:none;font-weight:700}.sitefoot{padding:24px max(3vw,12px) 40px;font:12px/1.7 system-ui,sans-serif;color:#9aa0ab;text-align:center}.sitefoot a{color:inherit;margin:0 8px}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game, one dark cabinet world
+   IDEA a slot cabinet whose LCD is a reward ladder that a red claw climbs
+   PICTURE the 4:3 LCD: ladder of five rewards + ENDING, current rung glowing
+   COLOUR near-black ground, bone white, crimson #d1122b, gold for 超, violet for 極
+   TYPE Dela Gothic One for LCD numbers + system sans
+   LAYOUT laptop: cabinet centre, data right; phone: cabinet full width, data below */
+:root{color-scheme:dark;--bg:#0d0d10;--panel:#1b1b20;--edge:#34343c;--ink:#f1ece6;--dim:#a39c96;--red:#d1122b;--hot:#ff2d43;--gold:#ffc23d;--vio:#b06bff;--cell:66px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
+.wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;padding-block:16px 40px;padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px))}
+.cab{width:min(100%,420px);background:linear-gradient(#26262c,#161619);border:1px solid var(--edge);border-radius:22px;padding:12px;box-shadow:inset 0 1px 0 #44444e}
+.lcd{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:12px;background:radial-gradient(110% 80% at 70% 40%,#3a0b12,#0a0405 70%);border:1px solid #4a1820;display:grid;grid-template-columns:112px 1fr;gap:8px;padding:12px}
+.lcd.super{background:radial-gradient(110% 80% at 30% 40%,#4a3307,#0c0802 70%);border-color:#6b4c12}
+.lcd.kyoku{background:radial-gradient(110% 80% at 30% 40%,#2f0f55,#07030d 70%);border-color:#4c2a78}
+.stage{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#e8b3b9}
+.gugu{width:14px;height:14px;border-radius:50%;background:#2a1216;border:1px solid #5a2a30}
+.gugu.on{background:var(--hot);box-shadow:0 0 12px var(--hot)}
+.big{font-family:"Dela Gothic One",system-ui,sans-serif;font-size:clamp(22px,6.5vw,34px);line-height:1.05;letter-spacing:-.01em;text-align:center}
+.big.slide{animation:slide .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes slide{0%{transform:translateX(-140%);opacity:0}100%{transform:none;opacity:1}}
+.big.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(1.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.sub{font-size:13px;text-align:center;color:#f3d6d9;min-height:40px}
+.lcol{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.tbl{font-size:12px;color:#e8b3b9;text-align:center;letter-spacing:.04em}
+.ladder{display:flex;flex-direction:column-reverse;gap:5px;justify-content:center}
+.rung{position:relative;height:34px;border-radius:6px;background:#1e0e11;border:1px solid #4a2128;display:grid;place-items:center;font-family:"Dela Gothic One",sans-serif;font-size:15px;color:#8c6a6e;font-variant-numeric:tabular-nums;transition:.2s}
+.rung.end{font-size:12px;letter-spacing:.04em}
+.rung.past{color:#d9b9bd;border-color:#6a2b35}
+.rung.cur{background:var(--red);border-color:var(--hot);color:#fff;box-shadow:0 0 16px var(--hot);transform:scale(1.06)}
+.super .rung.cur{background:#b37a0c;border-color:var(--gold);box-shadow:0 0 16px var(--gold)}
+.kyoku .rung.cur{background:#6a2fb8;border-color:var(--vio);box-shadow:0 0 16px var(--vio)}
+.slash{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0}
+.slash i{position:absolute;top:-20%;width:16px;height:140%;border-radius:8px;background:linear-gradient(transparent,var(--hot) 30%,#fff 50%,var(--hot) 70%,transparent);transform:rotate(28deg);filter:drop-shadow(0 0 8px var(--hot))}
+.slash i:nth-child(1){left:22%}.slash i:nth-child(2){left:42%}.slash i:nth-child(3){left:62%}
+.slash.go{animation:slash .5s ease-out}
+.slash.go i{animation:claw .5s ease-out}
+@keyframes slash{0%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes claw{0%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 0 0)}}
+.lcd.fall{animation:fall .7s ease-in forwards}
+@keyframes fall{0%{filter:none}30%{transform:translateY(-4px)}100%{transform:translateY(6px);filter:grayscale(1) brightness(.6)}}
+.lcd.ending{animation:endf 1.2s ease-out}
+@keyframes endf{0%,30%{box-shadow:inset 0 0 0 400px rgba(255,45,67,.9)}100%{box-shadow:inset 0 0 0 0 transparent}}
+.lcd.flick .big{animation:flick .5s steps(2) 3}
+@keyframes flick{50%{opacity:.2}}
+.mid{display:flex;justify-content:space-between;align-items:center;margin:10px 4px 6px;font-size:12px;color:var(--dim)}
+.win3{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#060607;border-radius:12px;padding:8px;border:1px solid var(--edge)}
+.win3.vib{animation:vib .09s linear infinite}
+@keyframes vib{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+.win3.zoom{transform:scale(1.05);transition:transform .25s}
+.win3.nega{filter:invert(1) hue-rotate(180deg)}
+.win3.white::after{content:"";position:absolute;inset:0;border-radius:12px;background:#fff;animation:whi .65s ease-in-out forwards;pointer-events:none}
+@keyframes whi{0%{opacity:0}35%{opacity:.92}100%{opacity:0}}
+.win3.rflash::after{content:"";position:absolute;inset:0;border-radius:12px;background:var(--hot);animation:thun .6s steps(4) forwards;pointer-events:none}
+.win3.thunder::after{content:"";position:absolute;inset:0;border-radius:12px;background:#fff;opacity:0;animation:thun .5s steps(3) forwards;pointer-events:none}
+@keyframes thun{0%,66%{opacity:.85}33%,100%{opacity:0}}
+.reel{position:relative;height:calc(var(--cell)*3);overflow:hidden;border-radius:6px;background:linear-gradient(#cfcac6,#fff 20%,#fff 80%,#cfcac6)}
+.cell{position:absolute;left:0;right:0;top:0;height:var(--cell);display:grid;place-items:center}
+.emo{font-size:38px;line-height:1}
+.w7{width:88%;height:60%;border-radius:7px;display:grid;place-items:center;font-family:"Dela Gothic One",sans-serif;font-size:30px;line-height:1;-webkit-text-stroke:1px currentColor}
+.bar{background:#0d0d0d;color:#fff;font-size:20px;letter-spacing:.06em}
+.kaku{width:40px;height:40px;border-radius:6px;background:#d1122b;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pbar{background:#ff5fa8;color:#fff;font-size:20px;letter-spacing:.06em}
+.wht{background:#fff;border:4px solid #222;color:#222}
+.blank{width:46%;height:46%;border-radius:4px;background:#d9d9de}
+.ulamp{height:6px;border-radius:3px;background:#2a2a30;margin:8px 20%}
+.ulamp.rainbow{background:linear-gradient(90deg,#ff3b30,#ffb020,#ffe14d,#3ddc84,#3aa0ff,#a46bff);box-shadow:0 0 14px #ffe14d;animation:rb .6s linear infinite}
+@keyframes rb{50%{filter:brightness(1.5)}}
+.ulamp.on{background:var(--hot);box-shadow:0 0 12px var(--hot)}
+.stops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+button.auto{width:100%;height:40px;margin-top:10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--edge);font-size:14px;font-weight:700}
+.share{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge)}
+.sharetext{margin:0 0 10px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.sharerow{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.sharebtn{display:grid;place-items:center;height:42px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--edge);color:inherit;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.sharebtn.x{background:#000;border-color:#444;color:#fff}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+.stop{height:52px;border-radius:26px;background:radial-gradient(circle at 50% 35%,#ff6c7a,#a10f22);box-shadow:0 4px 0 #5e0814;font-weight:700}
+.stop:disabled{background:radial-gradient(circle at 50% 35%,#55555d,#36363d);box-shadow:0 4px 0 #1f1f24;color:#8a8a92}
+.stop:active:not(:disabled),.lever:active,.push:active{transform:translateY(3px);box-shadow:none}
+.ctrl{display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:10px;margin-top:14px}
+.lever{height:48px;border-radius:14px;background:linear-gradient(#ecebea,#aca7a2);color:#141416;box-shadow:0 4px 0 #5c5752;font-family:"Dela Gothic One",sans-serif;font-size:16px;white-space:nowrap}
+.push{height:58px;border-radius:29px;background:radial-gradient(circle at 50% 35%,#ff6c7a,#8c0c1d);box-shadow:0 4px 0 #4d0610;font-weight:700}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:12px;font-size:13px;color:var(--dim)}
+.opt label{display:flex;flex-direction:column;gap:4px}
+select{font:inherit;font-size:16px;background:#26262c;color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:6px 8px}
+.chk{flex-direction:row!important;align-items:center}
+.side{width:min(100%,380px);display:grid;gap:16px}
+.box{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px}
+.box h2{font-size:16px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat b{display:block;font-family:"Dela Gothic One",sans-serif;font-size:24px;font-weight:400;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--dim)}
+.simbtn{margin-top:12px;width:100%;height:44px;border-radius:10px;background:#2c2c33;border:1px solid var(--edge)}
+.log{font-size:13px;color:var(--dim);max-height:180px;overflow:auto;margin:0;padding-left:18px}
+.note{font-size:13px;color:var(--dim);margin:0;padding-left:18px}
+.note li{margin-bottom:4px}
+kbd{background:#2c2c33;border-radius:4px;padding:0 5px;font-size:12px}
+@media(max-width:400px){:root{--cell:56px}.emo{font-size:31px}.w7{font-size:24px}.bar,.pbar{font-size:16px}.kaku{width:33px;height:33px;font-size:20px}.lcd{grid-template-columns:92px 1fr}.rung{height:28px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.big.slide{animation:none}.win3.white::after,.win3.thunder::after,.win3.rflash::after{animation:none;opacity:.85}.ulamp.rainbow{animation:none}.slash.go,.slash.go i,.lcd.fall,.lcd.ending,.win3.vib,.big.pop,.lcd.flick .big{animation:none}}
+</style>
+</head><body>
+<header class="sitebar"><a href="./index.html">← 打ちどころスロット</a><span>喰らいつきゾーン</span></header>
+
+<div class="wrap">
+<div class="cab">
+  <div class="lcd" id="lcd">
+    <div class="lcol"><div class="tbl" id="tbl"></div><div class="ladder" id="ladder"></div></div>
+    <div class="stage">
+      <div class="top"><span id="phase">STANDBY</span><span class="gugu" id="gugu"></span></div>
+      <div class="big" id="big">喰らいつきゾーン</div>
+      <div class="sub" id="sub">レバーで突入</div>
+    </div>
+    <div class="slash" id="slash"><i></i><i></i><i></i></div>
+  </div>
+  <span id="gtag" hidden></span><div style="height:12px"></div>
+  <div class="win3" id="win3"></div>
+  <div class="ulamp" id="ulamp"></div>
+  <div class="stops">
+    <button class="stop" id="s0" disabled>左</button>
+    <button class="stop" id="s1" disabled>中</button>
+    <button class="stop" id="s2" disabled>右</button>
+  </div>
+  <div class="ctrl">
+    <button class="lever" id="lever">MAX BET</button>
+    <button class="push" id="push">PUSH</button>
+  </div>
+    <button class="auto" id="auto">ビタ押しアシスト</button>
+  <div class="opt">
+    <label>演出モード<select id="mode"><option value="default">デフォルト</option><option value="simple">シンプル</option><option value="off">OFF</option></select></label>
+    <label>開始状態<select id="start"><option value="normal">通常</option><option value="super">超</option><option value="kyoku">極</option></select></label>
+    <label class="chk"><input type="checkbox" id="dbg"> 成立役を表示（練習用）</label>
+  </div>
+</div>
+
+<div class="side">
+  <div class="box">
+    <h2>成績</h2>
+    <div class="stats">
+      <div class="stat"><b id="stTry">0</b><span>突入回数</span></div>
+      <div class="stat"><b id="stAvg">-</b><span>平均獲得枚数</span></div>
+      <div class="stat"><b id="stEnd">0</b><span>ENDING</span></div>
+      <div class="stat"><b id="stMax">0</b><span>最高獲得</span></div>
+    </div>
+    <button class="simbtn" id="sim">10万回シミュレーション（通常開始）</button>
+    <p class="note" id="simOut" style="margin-top:8px;padding:0"></p>
+    <div class="share" id="share" hidden>
+      <p class="sharetext" id="shareText"></p>
+      <div class="sharerow"><a class="sharebtn x" id="shareX" href="#" target="_blank" rel="noopener">Xでポスト</a><button class="sharebtn" id="shareCopy">コピー</button></div>
+    </div>
+  </div>
+  <div class="box"><h2>履歴</h2><ol class="log" id="log"></ol></div>
+  <div class="box">
+    <h2>遊び方</h2>
+    <ul class="note"><li>突入時にテーブルを抽選。小役で1〜2段階アップ、確定役で最上段へ。</li><li>ハズレを引くと次のMAX BETで転落かリトライが判明。</li><li>白く光ると期待度90%、雷は77%。</li><li>開始状態で「超」「極」も選べる。</li><li>操作：<kbd>Space</kbd> MAX BET→レバー→順に停止／<kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd> 停止／「ビタ押しアシスト」で目押しを自動化</li></ul>
+  </div>
+</div>
+</div>
+
+<script>
+{
+const SMALL=1/2.2;
+const RARE_FLAGS=[['cch',1/16384],['hos',1/2048],['krep',1/1260.3],['cmA',1/585.1],['cmB',1/585.1],['sch',1/356.2],['nbell',1/131.1],['sui',1/100.5],['wch',1/70.3],['rep',1/7.3]];
+const CFG={
+  flags:[...RARE_FLAGS,['bell',SMALL-RARE_FLAGS.reduce((a,b)=>a+b[1],0)]],
+  fallRate:.8,
+  tables:{A:[50,100,200,300,500],B:[50,50,500,500,1000],C:[100,200,300,500,1000],D:[100,100,500,1000,2000],E:[200,300,500,1000,2000]},
+  tablePick:[['A',71.9],['B',10.9],['C',9.4],['D',4.7],['E',3.1]],
+  superTable:[300,500,1000,2000,3000], kyokuTable:[2000,'ENDING'],
+  pushRed:.5,
+  bellGase:.2,  /* ハズレ時に上段ベルテンパイ（ガセ）を見せる割合 */
+  repGase:.1,   /* ハズレ時に中段リプテンパイ（リプ外れ）を見せる割合 */
+  /* 白発光：昇格期待度90%、雷：77%（3・4段目の実戦値）になるよう外れ側を逆算 */
+  whiteHit:.25, whiteExp:.9, thunderHit:.3, thunderExp:.77, negaRare:.35, negaStage4:.15, whiteMs:650,
+  speed:20/0.78  /* 0.78秒で1周（20コマ） */
+};
+const NAME={cch:'確定チェリー',hos:'牙揃い',krep:'牙リプレイ',cmA:'チャンス目A',cmB:'チャンス目B',sch:'強チェリー',nbell:'共通斜めベル',sui:'スイカ',wch:'弱チェリー',rep:'リプレイ',bell:'ベル',haz:'ハズレ'};
+const WEAK=['wch','sui','krep'],STRONG=['sch','cmA','cmB'],MAXR=['cch','hos'],CHERRY=['wch','sch','cch'];
+const isSmall=f=>f!=='haz';
+const RAREALL=['wch','sui','krep','sch','cmA','cmB','cch','hos'];
+const missRate=(hit,exp)=>hit*SMALL*(1/exp-1)/(1-SMALL);
+const climb=f=>MAXR.includes(f)?'max':STRONG.includes(f)?2:WEAK.includes(f)?(Math.random()<.5?2:1):1;
+
+/* 実機配列（20コマ）B ベル R リプ W 白7 C チェリー S スイカ X 黒BAR P ピンクBAR K 牙 Z ブランク */
+const REELS=['BRWCSBRXCSBRPKSBRZCS','BCWRKBSXRKBSPRKBCZRK','SKWRBSKXRBSKPRBSKZRB'].map(s=>s.split(''));
+const N=20,LINES=[[0,0,0],[1,1,1],[2,2,2],[0,1,2],[2,1,0]];
+const SYM={B:['emo','🟨'],R:['emo','🟦'],C:['emo','🟥'],S:['emo','🟩'],X:['w7 bar','BAR'],P:['w7 pbar','BAR'],W:['w7 wht','7'],K:['kaku','牙'],Z:['blank','']};
+const WANT={rep:{seq:'RRR',lines:[1]},krep:{seq:'RRR',lines:[2]},bell:{seq:'BBB',lines:[0]},nbell:{seq:'BBB',lines:[3]},
+  sui:{seq:'SSS',lines:[3]},cmA:{seq:'RRS',lines:[1]},cmB:{seq:'RRS',lines:[1]},hos:{seq:'KKK',lines:[0,1,2]},cch:{seq:'XXX',lines:[0]},sch:{seq:'CKK',lines:[2,4]}};
+const PAY=['RRR','BBB','SSS','KKK','RRS','CKK','XXX','PPP','WWW'];
+
+const mod=(a,n)=>((a%n)+n)%n;
+const pick=t=>{let r=Math.random()*t.reduce((a,b)=>a+b[1],0);for(const[k,p]of t){if(r<p)return k;r-=p}return t[t.length-1][0]};
+const drawFlag=()=>{let r=Math.random();for(const[k,p]of CFG.flags){if(r<p)return k;r-=p}return 'haz'};
+const tableOf=st=>st.kind==='super'?CFG.superTable:st.kind==='kyoku'?CFG.kyokuTable:CFG.tables[st.table];
+const topOf=st=>tableOf(st).length;
+const $=id=>document.getElementById(id);
+
+/* reels */
+const W3=$('win3'),reel=[];
+for(let i=0;i<3;i++){
+  const el=document.createElement('div');el.className='reel';
+  const cells=[0,1,2,3].map(()=>{const c=document.createElement('div');c.className='cell';c.appendChild(document.createElement('span'));el.appendChild(c);return c});
+  W3.appendChild(el);
+  reel.push({i,f:Math.floor(Math.random()*N),state:'stop',target:0,cells,el});
+}
+
+const S={phase:'idle',kind:'normal',table:'A',stage:1,g:0,flag:null,step:0,order:[],grid:[null,null,null],pushed:false,stats:{t:0,sum:0,end:0,max:0}};
+
+/* reel control */
+function score(i,w){
+  const g=S.grid.slice();g[i]=w;
+  const st=[0,1,2].filter(j=>g[j]);let s=0;
+  const want=WANT[S.flag];let best=0;
+  LINES.forEach((L,li)=>{
+    const cells=[0,1,2].map(j=>g[j]?g[j][L[j]]:null);
+    if(st.length===3){const pat=cells.join('');for(const p of PAY)if(pat===p&&!(want&&want.seq===p&&want.lines.includes(li)))s-=300}
+    if(want&&want.lines.includes(li)&&st.every(j=>cells[j]===want.seq[j]))best=Math.max(best,st.length*10);
+  });
+  s+=best;
+  if(g[0]&&g[1]&&g[0][1]==='R'&&g[1][1]==='R'){if(S.rgase)s+=20;else if(!['rep','cmA','cmB'].includes(S.flag))s-=300}
+  /* 上段ベルテンパイは基本ベル。ハズレのガセ時だけ見せる */
+  if(g[0]&&g[1]&&g[0][0]==='B'&&g[1][0]==='B'){if(S.gase)s+=20;else if(S.flag!=='bell')s-=300}
+  /* 左上ベル＋中中ベル（右下がりベルテンパイ）は2確なのでハズレ等では出さない */
+  if(g[0]&&g[1]&&g[0][0]==='B'&&g[1][1]==='B'&&!['bell','nbell'].includes(S.flag)&&!RAREALL.includes(S.flag))s-=300;
+  /* 中リール中段の7・BARはレア役とリプレイだけ */
+  if(i===1&&'WXP'.includes(w[1])&&!(RAREALL.includes(S.flag)||S.flag==='rep'))s-=300;
+  if(i===0){
+    /* 左の牙はチェリー代用：チェリーと同じ扱い（牙揃いだけは牙を使う） */
+    const isCh=c=>c==='C'||c==='K';
+    const rows=[0,1,2].filter(r=>isCh(w[r]));
+    if(!CHERRY.includes(S.flag)){if(S.flag==='hos'?w.includes('C'):rows.length)s-=300}
+    else{const need=S.flag==='cch'?[1]:[2];if(rows.some(r=>need.includes(r)))s+=50;if(rows.some(r=>!need.includes(r)))s-=40;if(need.some(r=>w[r]==='C'))s+=5}
+    if(w[0]==='S'&&!RAREALL.includes(S.flag))s-=300;
+    if(isCh(w[2])&&!['wch','sch'].includes(S.flag)&&!(S.flag==='hos'&&w[2]==='K'))s-=300;
+    if((S.flag==='cmA'||S.flag==='cmB')&&w[2]==='X')s+=40;
+  }
+  return s;
+}
+const windowAt=(i,t)=>[0,1,2].map(r=>REELS[i][mod(t+r,N)]);
+function chooseSlip(i,base){
+  const rest=[0,1,2].filter(j=>j!==i&&!S.grid[j]);let bk=0,bs=-1e9;
+  for(let k=0;k<=4;k++){
+    const w=windowAt(i,base-k);let v=score(i,w);
+    if(rest.length===1){const keep=S.grid[i];S.grid[i]=w;let m=-1e9;for(let t=0;t<N;t++)m=Math.max(m,score(rest[0],windowAt(rest[0],t)));S.grid[i]=keep;v+=m*.5}
+    if(v>bs){bs=v;bk=k}
+  }
+  return bk;
+}
+function pressStop(i,force){
+  const r=reel[i];if(r.state!=='spin'||performance.now()<S.lockUntil)return;
+  const fl=Math.floor(r.f),base=force===undefined?fl:fl-mod(fl-force,N);const bk=chooseSlip(i,base);
+  r.target=base-bk;r.state='stopping';S.grid[i]=windowAt(i,r.target);S.order.push(i);
+  $('s'+i).disabled=true;
+}
+
+/* ladder */
+function buildLadder(){
+  const t=tableOf(S),L=$('ladder');L.innerHTML='';
+  t.forEach((v,n)=>{const d=document.createElement('div');d.className='rung'+(v==='ENDING'?' end':'');d.dataset.n=n+1;d.textContent=v;L.appendChild(d)});
+  paintLadder(S.stage);
+}
+function paintLadder(n){[...$('ladder').children].forEach(d=>{const k=+d.dataset.n;d.classList.toggle('cur',k===n);d.classList.toggle('past',k<n)})}
+function setKind(k){S.kind=k;$('lcd').classList.remove('super','kyoku');if(k!=='normal')$('lcd').classList.add(k);$('tbl').textContent=k==='normal'?`テーブル${S.table}`:k==='super'?'超':'極'}
+
+/* flow */
+function startBites(){
+  S.phase='play';S.g=0;S.stage=1;S.table=pick(CFG.tablePick);S.bet=true;S.pending=null;setLbl();  /* 突入ボタン＝1G目のBETも兼ねる */
+  setKind($('start').value);buildLadder();
+  $('lcd').className='lcd'+(S.kind!=='normal'?' '+S.kind:'');
+  /* テーブルは突入（最初のMAX BET）の瞬間に抽選して告知 */
+  big(S.kind==='super'?'超':S.kind==='kyoku'?'極':`テーブル${S.table}`,true);sub(`${S.kind==='super'?'超':S.kind==='kyoku'?'極':''}喰らいつきゾーン突入`);phase('突入');gtag();
+}
+function lever(){
+  if(S.phase==='idle'||S.phase==='done'){startBites();return}
+  if(reel.some(r=>r.state!=='stop')||S.busy)return;
+  if(!S.bet){doBet();return}
+  S.bet=false;setLbl();
+  S.flag=drawFlag();S.order=[];S.grid=[null,null,null];S.pushed=false;S.gase=S.flag==='haz'&&Math.random()<CFG.bellGase;S.rgase=S.flag==='haz'&&!S.gase&&Math.random()<CFG.repGase/(1-CFG.bellGase);
+  S.step=isSmall(S.flag)?climb(S.flag):0;
+  $('ulamp').className='ulamp';$('gugu').className='gugu';
+  const mode=$('mode').value,big2=S.step==='max'||S.step>=2;
+  if(mode==='simple'&&isSmall(S.flag)&&!big2)$('gugu').classList.add('on');
+  S.lockUntil=0;W3.classList.remove('rflash');
+  if(mode==='default'){
+    const sm=isSmall(S.flag),R=Math.random;
+    if(sm&&RAREALL.includes(S.flag)&&R()<CFG.negaRare)W3.classList.add('nega');
+    else if(sm&&S.stage===topOf(S)-1&&R()<CFG.negaStage4)W3.classList.add('nega');
+    else if(sm&&big2)W3.classList.add(R()<.5?'vib':'zoom');
+    else if(R()<(sm?CFG.whiteHit:missRate(CFG.whiteHit,CFG.whiteExp))){fx('white');S.lockUntil=performance.now()+CFG.whiteMs;setTimeout(()=>W3.classList.remove('white'),CFG.whiteMs)}
+    else if(R()<(sm?CFG.thunderHit:missRate(CFG.thunderHit,CFG.thunderExp)))fx('thunder');
+  }
+  sub('');phase(`${S.g+1}G目`);
+  reel.forEach((r,i)=>{r.state='spin';$('s'+i).disabled=S.lockUntil>0});
+  if(S.lockUntil)setTimeout(()=>{reel.forEach((r,i)=>{if(r.state==='spin')$('s'+i).disabled=false})},CFG.whiteMs);
+}
+function setLbl(){$('lever').textContent=S.bet?'LEVER':'MAX BET'}
+function doBet(){
+  S.bet=true;setLbl();
+  const p=S.pending;S.pending=null;
+  if(p==='fall'){S.busy=true;$('lcd').classList.add('fall');big('転落',true);sub('');setTimeout(()=>finish(false),900)}
+  else if(p==='retry'){const b=$('big');b.textContent='RETRY';b.classList.remove('pop','slide');void b.offsetWidth;b.classList.add('slide');sub('報酬ランク引き継ぎ')}
+}
+/* 発光系は時間で必ず消す（アニメが止まる環境でも白いまま残らないように） */
+function fx(c){W3.classList.remove(c);void W3.offsetWidth;W3.classList.add(c);setTimeout(()=>W3.classList.remove(c),c==='white'?CFG.whiteMs:650)}
+function push(){
+  if(S.pushed||!reel.some(r=>r.state==='spin')||S.order.length)return;
+  S.pushed=true;if(isSmall(S.flag)&&Math.random()<CFG.pushRed)$('ulamp').classList.add(S.stage===topOf(S)-1?'rainbow':'on');
+}
+function stopped(){
+  W3.classList.remove('vib','zoom','nega','thunder','white');
+  if(S.flag==='cmA'||S.flag==='cmB')fx('rflash');
+  const dbg=$('dbg').checked?NAME[S.flag]:'';
+  S.busy=true;
+  if(isSmall(S.flag)){
+    const top=topOf(S),from=Math.min(S.stage,top),to=S.step==='max'?top:Math.min(top,from+S.step);
+    slash();
+    big(to-from>=2?`${to-from}段階UP`:'UP',true);
+    sub(dbg);
+    let n=from;const tick=()=>{n++;paintLadder(n);if(n<to)setTimeout(tick,220);else{S.stage=to;afterClimb()}};
+    if(to===from)setTimeout(()=>{paintLadder(from);afterClimb()},600);else setTimeout(tick,250);
+  }else{
+    /* 転落かリトライかは次のMAX BETで判明 */
+    S.pending=Math.random()<CFG.fallRate?'fall':'retry';
+    big('……',true);sub(dbg);S.g++;gtag();S.busy=false;
+  }
+}
+function afterClimb(){
+  S.g++;gtag();
+  if(S.stage>=topOf(S)){const end=S.kind==='kyoku';$('lcd').classList.add('ending');big(end?'ENDING':'MAX',true);setTimeout(()=>finish(end),1200);return}
+  S.busy=false;
+}
+function finish(ending){
+  const amount=ending||tableOf(S)[S.stage-1]==='ENDING'?null:tableOf(S)[S.stage-1];ending=amount===null;
+  S.stats.t++;
+  if(ending){S.stats.end++;sub('完走濃厚！有利区間いっぱいまで獲得')}
+  else{S.stats.sum+=amount;S.stats.max=Math.max(S.stats.max,amount);big(`${amount}枚`,true);sub(`${S.kind==='normal'?'テーブル'+S.table:S.kind==='super'?'超':'極'}・${S.stage}段目で獲得`)}
+  const li=document.createElement('li');li.textContent=`${S.kind==='normal'?'通常'+S.table:S.kind==='super'?'超':'極'} ${S.g}G → ${ending?'ENDING':amount+'枚'}`;$('log').prepend(li);
+  stats();
+  const zone=S.kind==='super'?'超喰らいつきゾーン':S.kind==='kyoku'?'極喰らいつきゾーン':`喰らいつきゾーン テーブル${S.table}`;
+  setShare(ending?`${zone}でENDINGまで到達できた！🔥`:`${zone}で${amount}枚乗せまで出来た！`);
+  phase('終了　ボタンで再突入');S.phase='done';S.busy=false;S.bet=false;setLbl();
+}
+function slash(){const e=$('slash');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}
+
+const big=(t,p)=>{const b=$('big');b.textContent=t;if(p){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}};
+const sub=t=>$('sub').textContent=t,phase=t=>$('phase').textContent=t,gtag=()=>$('gtag').textContent=`${S.g}G消化`;
+function stats(){const s=S.stats,nonEnd=s.t-s.end;$('stTry').textContent=s.t;$('stEnd').textContent=s.end;$('stMax').textContent=s.max;$('stAvg').textContent=nonEnd?Math.round(s.sum/nonEnd):'-'}
+
+/* render */
+let last=performance.now();
+function draw(r){
+  const fl=Math.floor(r.f),fr=r.f-fl,H=r.el.clientHeight/3;
+  r.cells.forEach((c,k)=>{
+    const s=REELS[r.i][mod(fl+k,N)];
+    if(c.dataset.s!==s){const[cls,t]=SYM[s];c.firstChild.className=cls;c.firstChild.textContent=t;c.dataset.s=s}
+    c.style.transform=`translateY(${(k-fr)*H}px)`;
+  });
+}
+function loop(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;let all=false;
+  reel.forEach(r=>{
+    if(r.state==='spin')r.f-=CFG.speed*dt;
+    else if(r.state==='stopping'){r.f=Math.max(r.target,r.f-CFG.speed*1.4*dt);if(r.f<=r.target){r.f=r.target;r.state='stop';if(reel.every(x=>x.state==='stop'))all=true}}
+    draw(r);
+  });
+  if(all&&S.phase==='play')stopped();
+  requestAnimationFrame(loop);
+}
+reel.forEach(draw);requestAnimationFrame(loop);
+S.table='A';buildLadder();[...$('ladder').children].forEach(d=>d.textContent='？');paintLadder(0);  /* 突入前はテーブル未定 */
+
+/* simulation */
+function simOnce(){
+  const st={kind:'normal',table:pick(CFG.tablePick)};let stage=1;
+  for(let g=0;;g++){
+    const f=drawFlag();
+    if(f==='haz'){if(Math.random()<CFG.fallRate)return{amt:tableOf(st)[stage-1],kind:st.kind};continue}
+    const top=topOf(st),c=climb(f);stage=c==='max'?top:Math.min(top,stage+c);
+    if(stage>=top){const v=tableOf(st)[top-1];return{amt:v==='ENDING'?null:v,kind:st.kind}}
+  }
+}
+$('sim').onclick=()=>{const n=100000;let sum=0,cnt=0,end=0,sup=0;
+  for(let i=0;i<n;i++){const r=simOnce();if(r.kind!=='normal')sup++;if(r.amt===null)end++;else{sum+=r.amt;cnt++}}
+  $('simOut').textContent=`平均 ${Math.round(sum/cnt)}枚`};
+
+$('lever').onclick=lever;$('push').onclick=push;
+
+/* ビタ押しアシスト：1ボタンで1リールずつ、その役の最良の位置で止める */
+function bestBase(i){
+  const keep=S.grid[i],rest=[0,1,2].filter(j=>j!==i&&!S.grid[j]),fl=Math.floor(reel[i].f);let best=0,bv=-1e9;
+  for(let b=0;b<N;b++){
+    let k=chooseSlip(i,b);
+    if(i===0&&['bB','bE','sB'].includes(S.flag)&&[8,9,10,12].includes(b))k=mod(b-8,N);
+    const w=windowAt(i,b-k);let v=score(i,w);
+    if(rest.length){S.grid[i]=w;for(const j of rest){let m=-1e9;for(let t=0;t<N;t++)m=Math.max(m,score(j,windowAt(j,t)));v+=m*.5}S.grid[i]=keep}
+    v-=mod(fl-b,N)*.001;
+    if(v>bv){bv=v;best=b}
+  }
+  return best;
+}
+function stopOrder(){return [0,1,2]}
+/* スペース：リール回転中なら次のリールを止める（逆押し時は右から）、止まっていればMAX BET／レバー */
+function spaceKey(){const i=stopOrder().find(j=>reel[j].state==='spin');if(i!==undefined)pressStop(i);else lever()}
+function autoStop(){
+  const i=stopOrder().find(j=>reel[j].state==='spin');
+  if(i!==undefined)pressStop(i,bestBase(i));
+}
+
+/* 結果シェア：Xの投稿画面を開く／テキストをコピー */
+function setShare(text){
+  const t=text+'\n#打ちどころスロット\n'+location.origin+location.pathname;
+  $('share').hidden=false;$('shareText').textContent=t;
+  $('shareX').href='https://x.com/intent/post?text='+encodeURIComponent(t);
+  $('shareCopy').textContent='コピー';
+}
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('shareText').textContent);$('shareCopy').textContent='コピーした'}catch(e){$('shareCopy').textContent='コピー不可'}};
+[0,1,2].forEach(i=>$('s'+i).onclick=()=>pressStop(i));
+$('auto').onclick=autoStop;
+addEventListener('keydown',e=>{if(e.code==='KeyA'&&e.target.tagName!=='SELECT')autoStop()});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(e.code==='Space'||e.code==='Enter'){e.preventDefault();spaceKey()}
+  const m={KeyZ:0,KeyX:1,KeyC:2,Digit1:0,Digit2:1,Digit3:2}[e.code];if(m!==undefined)pressStop(m);
+  if(e.code==='KeyP')push();
+});
+}
+</script>
+
+<footer class="sitefoot"><p>本作は実在の遊技機を参考にした無料のファンメイド・シミュレーターで、各メーカー・権利者とは関係ありません。メダル・景品・換金は一切ありません。</p><p><a href="./index.html">トップ</a><a href="./about.html">運営者情報・お問い合わせ</a><a href="./privacy.html">プライバシーポリシー</a></p></footer>
+</body></html>
