@@ -244,6 +244,8 @@ function score(i,w){
     if(want&&want.lines.includes(li)&&st.every(j=>cells[j]===want.seq[j]))best=Math.max(best,st.length*10);
   });
   s+=best;
+  /* 中段 リプ・赤・赤 はチャンス目っぽく見えるので出さない */
+  if(g[0]&&g[1]&&g[2]&&g[0][1]==='R'&&g[1][1]==='K'&&g[2][1]==='K')s-=600;
   if(g[0]&&g[1]&&g[0][1]==='R'&&g[1][1]==='R'){if(S.rgase)s+=20;else if(!['rep','cmA','cmB'].includes(S.flag))s-=300}
   /* 上段ベルテンパイは基本ベル。ハズレのガセ時だけ見せる */
   if(g[0]&&g[1]&&g[0][0]==='B'&&g[1][0]==='B'){if(S.gase)s+=20;else if(S.flag!=='bell')s-=300}
