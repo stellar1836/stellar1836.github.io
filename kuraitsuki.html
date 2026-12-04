@@ -213,7 +213,7 @@ const N=20,LINES=[[0,0,0],[1,1,1],[2,2,2],[0,1,2],[2,1,0]];
 const SYM={B:['emo','🟨'],R:['emo','🟦'],C:['emo','🟥'],S:['emo','🟩'],X:['w7 bar','BAR'],P:['w7 pbar','BAR'],W:['w7 wht','7'],K:['kaku','赤'],Z:['blank','']};
 const WANT={rep:{seq:'RRR',lines:[1]},krep:{seq:'RRR',lines:[2]},bell:{seq:'BBB',lines:[0]},nbell:{seq:'BBB',lines:[3]},
   sui:{seq:'SSS',lines:[3]},cmA:{seq:'RRS',lines:[1]},cmB:{seq:'RRS',lines:[1]},hos:{seq:'KKK',lines:[0,1,2]},cch:{seq:'XXX',lines:[0]},sch:{seq:'CKK',lines:[2,4]}};
-const PAY=['RRR','BBB','SSS','KKK','RRS','CKK','XXX','PPP','WWW'];
+const PAY=['RRR','BBB','SSS','KKK','RRS','RKK','CKK','XXX','PPP','WWW'];
 
 const mod=(a,n)=>((a%n)+n)%n;
 const pick=t=>{let r=Math.random()*t.reduce((a,b)=>a+b[1],0);for(const[k,p]of t){if(r<p)return k;r-=p}return t[t.length-1][0]};
@@ -237,15 +237,15 @@ const S={phase:'idle',kind:'normal',table:'A',stage:1,g:0,flag:null,step:0,order
 function score(i,w){
   const g=S.grid.slice();g[i]=w;
   const st=[0,1,2].filter(j=>g[j]);let s=0;
-  const want=WANT[S.flag];let best=0;
+  const want=(S.flag==='cmA'||S.flag==='cmB')?{seq:S.cmSeq||'RRS',lines:[1]}:WANT[S.flag];let best=0;
   LINES.forEach((L,li)=>{
     const cells=[0,1,2].map(j=>g[j]?g[j][L[j]]:null);
     if(st.length===3){const pat=cells.join('');for(const p of PAY)if(pat===p&&!(want&&want.seq===p&&want.lines.includes(li)))s-=300}
     if(want&&want.lines.includes(li)&&st.every(j=>cells[j]===want.seq[j]))best=Math.max(best,st.length*10);
   });
   s+=best;
-  /* 中段 リプ・赤・赤 はチャンス目っぽく見えるので出さない */
-  if(g[0]&&g[1]&&g[2]&&g[0][1]==='R'&&g[1][1]==='K'&&g[2][1]==='K')s-=600;
+  /* チャンス目以外で中段 リプ・リプ・スイカ／リプ・赤・赤 は出さない */
+  if(st.length===3&&!['cmA','cmB'].includes(S.flag)&&['RRS','RKK'].includes(g.map(x=>x[1]).join('')))s-=1000;
   if(g[0]&&g[1]&&g[0][1]==='R'&&g[1][1]==='R'){if(S.rgase)s+=20;else if(!['rep','cmA','cmB'].includes(S.flag))s-=300}
   /* 上段ベルテンパイは基本ベル。ハズレのガセ時だけ見せる */
   if(g[0]&&g[1]&&g[0][0]==='B'&&g[1][0]==='B'){if(S.gase)s+=20;else if(S.flag!=='bell')s-=300}
@@ -310,6 +310,7 @@ function lever(){
   S.flag=S.forceKrep?'krep':drawFlag();S.forceKrep=false;$('forceKrep')&&($('forceKrep').textContent='次のゲームで下段リプレイ（試作用）');S.order=[];S.grid=[null,null,null];S.pushed=false;S.gase=S.flag==='haz'&&Math.random()<CFG.bellGase;S.rgase=S.flag==='haz'&&!S.gase&&Math.random()<CFG.repGase/(1-CFG.bellGase);
   /* 赤状態（元の赤状態）：1/2.6で押し順チェリー。ナビどおりに押せばチェリー（1割は強チェリー） */
   S.realFlag=null;S.nav=null;S.navOk=true;
+  S.cmSeq=Math.random()<.5?'RRS':'RKK';  /* チャンス目は中段 リプ・リプ・スイカ か リプ・赤・赤 */
   if(S.aka&&Math.random()<CFG.akaCherry){S.realFlag='och';S.flag=Math.random()<CFG.akaStrong?'sch':'wch';S.gase=S.rgase=false;S.nav=[0,1,2].sort(()=>Math.random()-.5)}
   showNav();
   S.step=isSmall(S.flag)?climb(S.flag):0;
