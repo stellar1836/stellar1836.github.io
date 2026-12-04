@@ -2,9 +2,9 @@
 <html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>喰らいつきゾーン｜打ちどころスロット</title>
+<title>喰らいつきCZ｜打ちどころスロット</title>
 <meta name="description" content="小役で報酬のはしごを駆け上がれ。ハズレは80%で終了、20%でリトライ。">
-<meta property="og:title" content="喰らいつきゾーン｜打ちどころスロット">
+<meta property="og:title" content="喰らいつきCZ｜打ちどころスロット">
 <meta property="og:description" content="小役で報酬のはしごを駆け上がれ。ハズレは80%で終了、20%でリトライ。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -123,7 +123,7 @@ kbd{background:#2c2c33;border-radius:4px;padding:0 5px;font-size:12px}
 button,.sharebtn,select{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif!important;font-weight:900}
 </style>
 </head><body>
-<header class="sitebar"><a href="./index.html">← 打ちどころスロット</a><span>喰らいつきゾーン</span></header>
+<header class="sitebar"><a href="./index.html">← 打ちどころスロット</a><span>喰らいつきCZ</span></header>
 
 <div class="wrap">
 <div class="cab">
@@ -131,7 +131,7 @@ button,.sharebtn,select{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","
     <div class="lcol"><div class="tbl" id="tbl"></div><div class="ladder" id="ladder"></div></div>
     <div class="stage">
       <div class="top"><span id="phase">STANDBY</span><span class="gugu" id="gugu"></span></div>
-      <div class="big" id="big">喰らいつきゾーン</div>
+      <div class="big" id="big">喰らいつきCZ</div>
       <div class="sub" id="sub">レバーで突入</div>
     </div>
     <div class="slash" id="slash"><i></i><i></i><i></i></div>
@@ -297,7 +297,7 @@ function startBites(){
   setKind($('start').value);buildLadder();
   $('lcd').className='lcd'+(S.kind!=='normal'?' '+S.kind:'');
   /* テーブルは突入（最初のMAX BET）の瞬間に抽選して告知 */
-  big(S.kind==='super'?'超':S.kind==='kyoku'?'極':`テーブル${S.table}`,true);sub(`${S.kind==='super'?'超':S.kind==='kyoku'?'極':''}喰らいつきゾーン突入`);phase('突入');gtag();
+  big(S.kind==='super'?'超':S.kind==='kyoku'?'極':`テーブル${S.table}`,true);sub(`${S.kind==='super'?'超':S.kind==='kyoku'?'極':''}喰らいつきCZ突入`);phase('突入');gtag();
 }
 function lever(){
   if(S.phase==='idle'||S.phase==='done'){startBites();return}
@@ -373,7 +373,7 @@ function finish(ending){
   else{S.stats.sum+=amount;S.stats.max=Math.max(S.stats.max,amount);big(`${amount}枚`,true);sub(`${S.kind==='normal'?'テーブル'+S.table:S.kind==='super'?'超':'極'}・${S.stage}段目で獲得`)}
   const li=document.createElement('li');li.textContent=`${S.kind==='normal'?'通常'+S.table:S.kind==='super'?'超':'極'} ${S.g}G → ${ending?'ENDING':amount+'枚'}`;$('log').prepend(li);
   stats();
-  const zone=S.kind==='super'?'超喰らいつきゾーン':S.kind==='kyoku'?'極喰らいつきゾーン':`喰らいつきゾーン テーブル${S.table}`;
+  const zone=S.kind==='super'?'超喰らいつきCZ':S.kind==='kyoku'?'極喰らいつきCZ':`喰らいつきCZ テーブル${S.table}`;
   setShare(ending?`${zone}でENDINGまで到達できた！🔥`:`${zone}で${amount}枚乗せまで出来た！`);
   phase('終了　ボタンで再突入');S.phase='done';S.busy=false;S.bet=false;setLbl();
 }
