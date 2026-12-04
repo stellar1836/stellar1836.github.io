@@ -11,7 +11,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1041539700291354" crossorigin="anonymous"></script>
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.sitebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(3vw,12px);font:14px system-ui,sans-serif;color:#cfd3dc;background:rgba(0,0,0,.35)}.sitebar a{color:inherit;text-decoration:none;font-weight:700}.sitefoot{padding:24px max(3vw,12px) 40px;font:12px/1.7 system-ui,sans-serif;color:#9aa0ab;text-align:center}.sitefoot a{color:inherit;margin:0 8px}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Orbitron:wght@700;900&family=Reggae+One&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a game, one dark cabinet world
    IDEA a slot cabinet: trigger on the left, LCD on top, reel window, lever and stop buttons
@@ -25,15 +25,15 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
 .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;padding-block:16px 40px;padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px))}
 .rig{display:grid;grid-template-columns:minmax(0,420px) 52px;gap:8px;width:min(100%,480px)}
-.trigger{align-self:center;height:220px;border-radius:26px 26px 60px 26px;background:linear-gradient(270deg,#1b1f25,#3c444f 60%,#2a3038);border:1px solid #535c68;box-shadow:inset 3px 0 0 #59636f,0 6px 0 #0e1013;writing-mode:vertical-rl;font-family:"Dela Gothic One",sans-serif;font-size:15px;letter-spacing:.2em;color:#ff8a80}
+.trigger{align-self:center;height:220px;border-radius:26px 26px 60px 26px;background:linear-gradient(270deg,#1b1f25,#3c444f 60%,#2a3038);border:1px solid #535c68;box-shadow:inset 3px 0 0 #59636f,0 6px 0 #0e1013;writing-mode:vertical-rl;font-family:var(--scr);font-size:15px;letter-spacing:.2em;color:#ff8a80}
 .trigger:active{transform:translateX(-3px);box-shadow:inset 3px 0 0 #59636f}
 .cab{position:relative;background:linear-gradient(#2b313a,#1d2127);border:1px solid var(--edge);border-radius:22px;padding:12px;box-shadow:inset 0 1px 0 #4a525e}
 .lcd{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:12px;background:radial-gradient(120% 90% at 50% 0%,#1f3a2c,#0b1410);border:1px solid #2d4a3a;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
 .lcd .top{display:flex;justify-content:space-between;font-size:12px;color:#9fd8b5}
-.lcd .big{font-family:"Dela Gothic One",system-ui,sans-serif;font-size:28px;line-height:1.1;text-align:center}
+.lcd .big{font-family:var(--scr);font-size:28px;line-height:1.1;text-align:center}
 .lcd .sub{font-size:13px;text-align:center;color:#cfe9da;min-height:20px}
 .lcd.flash{animation:fl .5s 3}
-.buru{position:absolute;left:50%;top:46%;z-index:6;font-family:"Dela Gothic One",sans-serif;font-size:44px;color:var(--amber);text-shadow:0 0 14px rgba(0,0,0,.9),0 0 4px #000;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);opacity:0}
+.buru{position:absolute;left:50%;top:46%;z-index:6;font-family:var(--scr);font-size:44px;color:var(--amber);text-shadow:0 0 14px rgba(0,0,0,.9),0 0 4px #000;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);opacity:0}
 .buru.on{animation:buru .7s linear forwards}
 @keyframes buru{0%{opacity:1}10%{transform:translate(-52%,-50%) rotate(-3deg)}20%{transform:translate(-48%,-50%) rotate(3deg)}30%{transform:translate(-52%,-50%) rotate(-3deg)}40%{transform:translate(-48%,-50%) rotate(3deg)}50%{transform:translate(-50%,-50%)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%)}}
 @keyframes fl{50%{background:#ffe9a8}}
@@ -70,7 +70,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system
 @keyframes focus{0%{opacity:0;transform:scale(2.8) rotate(-45deg)}60%{opacity:1}100%{opacity:.95;transform:scale(1) rotate(0)}}
 .ring.hit{color:var(--amber);box-shadow:0 0 18px var(--amber);opacity:1}
 .ring.gold{color:#ffe14d;box-shadow:0 0 24px #ffe14d,inset 0 0 14px #ffe14d;opacity:1}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;height:22px;text-align:center;font-family:"Dela Gothic One",sans-serif;color:var(--amber);font-size:18px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;height:22px;text-align:center;font-family:var(--scr);color:var(--amber);font-size:18px}
 .stops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 button.auto{width:100%;height:40px;margin-top:10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--edge);font-size:14px;font-weight:700}
 .share{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge)}
@@ -84,14 +84,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulat
 .stop:active:not(:disabled),.lever:active,.push:active{transform:translateY(3px);box-shadow:none}
 .ctrl{display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:10px;margin-top:14px}
 .push{height:58px;border-radius:29px;background:radial-gradient(circle at 50% 35%,#7cb8ff,#1f5fb8);box-shadow:0 4px 0 #123a70;font-weight:700}
-.lever{height:48px;border-radius:14px;background:linear-gradient(#e9edf1,#aab3bd);color:#15181c;box-shadow:0 4px 0 #5b636d;font-family:"Dela Gothic One",sans-serif;font-size:16px;white-space:nowrap}
+.lever{height:48px;border-radius:14px;background:linear-gradient(#e9edf1,#aab3bd);color:#15181c;box-shadow:0 4px 0 #5b636d;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-size:16px;font-weight:900;white-space:nowrap}
 .opt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px;color:var(--dim)}
 .opt label{display:flex;gap:6px;align-items:center}
 .side{width:min(100%,380px);display:grid;gap:16px}
 .box{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px}
 .box h2{font-size:16px;margin:0 0 10px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat b{display:block;font-family:"Dela Gothic One",sans-serif;font-size:24px;font-weight:400;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-family:var(--scr);font-size:24px;font-weight:400;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--dim)}
 .simbtn{margin-top:12px;width:100%;height:44px;border-radius:10px;background:#333a44;border:1px solid var(--edge)}
 .log{font-size:13px;color:var(--dim);max-height:180px;overflow:auto;margin:0;padding-left:18px}
@@ -107,16 +107,19 @@ kbd{background:#333a44;border-radius:4px;padding:0 5px;font-size:12px}
 .quote span.on{opacity:1}
 .lend{position:absolute;inset:0;z-index:5;background:#000;display:grid;place-items:center;perspective:400px;opacity:0;pointer-events:none;transition:opacity .2s;border-radius:12px}
 .lend.on{opacity:1}
-.lend b{font-family:"Dela Gothic One",sans-serif;font-weight:400;color:#e0161a;font-size:clamp(34px,11vw,60px);text-shadow:0 0 16px #a00;white-space:nowrap}
+.lend b{font-family:var(--scr);font-weight:400;color:#e0161a;font-size:clamp(34px,11vw,60px);text-shadow:0 0 16px #a00;white-space:nowrap}
 .lend.on b{animation:recede 1.6s cubic-bezier(.15,.7,.3,1) forwards}
-.end b{font-family:"Dela Gothic One",sans-serif;font-weight:400;color:#e0161a;font-size:clamp(48px,14vw,120px);text-shadow:0 0 24px #a00;white-space:nowrap}
+.end b{font-family:var(--scr);font-weight:400;color:#e0161a;font-size:clamp(48px,14vw,120px);text-shadow:0 0 24px #a00;white-space:nowrap}
 .end.on b{animation:recede 1.6s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes recede{0%{transform:translateZ(500px);opacity:0;letter-spacing:.4em}25%{opacity:1}100%{transform:translateZ(-260px);letter-spacing:.02em;opacity:1}}
 @media(max-width:400px){:root{--cell:56px}.emo{font-size:31px}.w7{font-size:24px}.bar{font-size:16px}}
 /* スマホ：筐体を全幅にして、トリガーはPUSHの右に置く */
 .trig2{display:none}
-@media(max-width:560px){.rig{grid-template-columns:minmax(0,1fr);width:100%}.rig>.trigger{display:none}.ctrl{grid-template-columns:1fr 1.2fr 1fr;gap:8px}.lever{font-size:clamp(11px,3.4vw,15px);padding:0 4px;letter-spacing:0}.push{padding:0 4px}.trig2{display:block;padding:0 4px;height:58px;border-radius:18px;background:linear-gradient(180deg,#3c444f,#1b1f25);border:1px solid #535c68;box-shadow:inset 0 1px 0 #59636f,0 4px 0 #0e1013;font-family:"Dela Gothic One",sans-serif;font-size:clamp(11px,3.4vw,14px);color:#ff8a80;white-space:nowrap}.trig2:active{transform:translateY(3px);box-shadow:none}}
+@media(max-width:560px){.rig{grid-template-columns:minmax(0,1fr);width:100%}.rig>.trigger{display:none}.ctrl{grid-template-columns:1fr 1.2fr 1fr;gap:8px}.lever{font-size:clamp(11px,3.4vw,15px);padding:0 4px;letter-spacing:0}.push{padding:0 4px}.trig2{display:block;padding:0 4px;height:58px;border-radius:18px;background:linear-gradient(180deg,#3c444f,#1b1f25);border:1px solid #535c68;box-shadow:inset 0 1px 0 #59636f,0 4px 0 #0e1013;font-family:var(--scr);font-size:clamp(11px,3.4vw,14px);color:#ff8a80;white-space:nowrap}.trig2:active{transform:translateY(3px);box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.lend.on b{animation:none}.reel.shake{animation:none}.lcd.flash,.lamp.rainbow,.win3.glow{animation:none}.ring.show{animation:none;opacity:.95}.end.on b{animation:none}}
+:root{--scr:"Orbitron","Reggae One",sans-serif}
+.lcd,.lcd *{font-family:var(--scr)}
+button,.sharebtn,select{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif!important;font-weight:900}
 </style>
 </head><body>
 <header class="sitebar"><a href="./index.html">← 打ちどころスロット</a><span>狙撃CZ</span></header>
