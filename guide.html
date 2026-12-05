@@ -10,31 +10,135 @@
 <meta name="twitter:card" content="summary">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1041539700291354" crossorigin="anonymous"></script>
 <script async src="https://adm.shinobi.jp/st/auto.js" data-admax-id="1bab83dd35375a2cade78ca95be84f90"></script>
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.sitebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(3vw,12px);font:14px system-ui,sans-serif;color:#cfd3dc;background:rgba(0,0,0,.35)}.sitebar a{color:inherit;text-decoration:none;font-weight:700}.sitefoot{padding:24px max(3vw,12px) 40px;font:12px/1.7 system-ui,sans-serif;color:#9aa0ab;text-align:center}.sitefoot a{color:inherit;margin:0 8px}</style>
+<style>
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+.s-wrap{max-width:1080px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.s-head{position:relative;z-index:20;background:rgba(6,7,10,.78);border-bottom:1px solid rgba(255,255,255,.08);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+.s-head .s-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px}
+.s-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.s-mark{display:inline-flex;gap:2px;padding:3px;border-radius:7px;background:#08090c;border:1px solid #3a3f4c;box-shadow:inset 0 0 0 1px #000}
+.s-mark b{display:block;width:7px;height:15px;border-radius:2px;background:#3ddc84}.s-mark b+b{background:#ff4d5e}.s-mark b+b+b{background:#6f9bff}
+.s-nav{display:flex;gap:2px}
+.s-nav a{color:#cfd3dc;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.s-nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.s-nav a[aria-current]{color:#ffc23d}
+.s-gbar .s-wrap{max-width:940px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}
+.s-gbar h1{margin:0;font:900 20px/1.2 "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:var(--s-acc,#ffc23d);letter-spacing:.02em}
+.s-gbar a{font:700 13px/1 "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:#cfd3dc;text-decoration:none;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.s-gbar a:hover{border-color:var(--s-acc,#ffc23d);color:#fff}
+.s-more{padding-block:8px 0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+.s-more h2{font-size:17px;font-weight:900;color:#eef0f4;margin:0 0 12px}
+.s-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.s-mini a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#eef0f4;text-decoration:none;transition:border-color .15s,background .15s}
+.s-mini a:hover{border-color:var(--c);background:rgba(255,255,255,.07)}
+.s-mini i{flex:none;width:10px;height:40px;border-radius:5px;background:var(--c)}
+.s-mini b{display:block;font-size:16px;font-weight:900;color:var(--c)}
+.s-mini small{display:block;font-size:12px;line-height:1.5;color:#a2a8b6}
+.s-mini em{margin-left:auto;font-style:normal;font-weight:900;color:#a2a8b6}
+.s-foot{margin-top:48px;border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.28);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+.s-foot .s-wrap{padding-block:28px calc(40px + env(safe-area-inset-bottom,0px));text-align:center}
+.s-foot .s-logo{justify-content:center;font-size:15px;margin-bottom:16px}
+.s-fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-bottom:16px}
+.s-fnav a{color:#cfd3dc;font-size:13px;font-weight:700;text-decoration:none}
+.s-fnav a:hover{color:#ffc23d}
+.s-note{font-size:12px;line-height:1.8;color:#8d93a1;max-width:46em;margin:0 auto 6px}
+.s-copy{font-size:12px;color:#6d7381;margin:0}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#111318;--panel:#1c1f27;--edge:#333846;--ink:#eef0f4;--dim:#a2a8b6;--gold:#ffc23d}
+/* VOICE occasion: a small arcade of slot "hot zones", dark cabinet world
+   IDEA a hall floor of three cabinets, each card is a cabinet top with its own LCD art
+   PICTURE the three game cards, each with a CSS-drawn LCD scene (scope, ladder, 777)
+   COLOUR near-black ground, gold accent for actions, each game keeps its own colour
+   TYPE Noto Sans JP 900 for headings, Noto Sans JP 400/700 body
+   LAYOUT laptop: hero then three cards in a row; phone: stacked cards */
+:root{color-scheme:dark;--bg:#0f1116;--panel:#1a1d25;--panel2:#20242e;--edge:#2e3340;--ink:#eef0f4;--dim:#a2a8b6;--gold:#ffc23d}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-.in{max-width:960px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-.hero{padding-block:48px 24px}
-.hero h1{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:clamp(34px,8vw,56px);line-height:1.1;margin:0 0 12px;color:var(--gold)}
-.hero p{margin:0;color:var(--dim);max-width:40em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding-block:16px 32px}
-.card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:22px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.card b{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:26px;line-height:1.2}
-.card span{color:var(--dim);font-size:14px}
-.card i{font-style:normal;margin-top:auto;align-self:flex-start;background:var(--gold);color:#1a1300;font-weight:800;border-radius:999px;padding:6px 18px}
-.c1 b{color:#3ddc84}.c2 b{color:#ff4d5e}.c3 b{color:#6f9bff}
-.doc{padding-block:32px 16px}
-.doc h1{font-size:28px;margin:0 0 16px}
-.doc h2{font-size:19px;margin:28px 0 8px}
+body{background:radial-gradient(1200px 500px at 50% -120px,#2a2414 0%,rgba(15,17,22,0) 70%),var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+a{color:var(--gold)}
+kbd{display:inline-block;background:#2b303c;border:1px solid #3a4050;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:700 12px/1.6 ui-monospace,monospace;color:#e6e8ee}
+.in{max-width:1080px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--gold);background:rgba(255,194,61,.1);border:1px solid rgba(255,194,61,.32);border-radius:999px;padding:3px 12px}
+.hero{padding-block:44px 8px}
+.hero h1{font-weight:900;font-size:clamp(38px,8vw,64px);line-height:1.08;letter-spacing:-.01em;margin:14px 0 14px;color:var(--gold)}
+.hero p{margin:0;color:#c9cdd6;max-width:36em;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:700;color:#d9dce3;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 12px}
+.sec{padding-block:40px 0}
+.sec>h2{font-size:22px;font-weight:900;margin:0 0 4px}
+.sec>p.sub{margin:0 0 18px;color:var(--dim);font-size:14px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.games{grid-template-columns:minmax(0,1fr)}}
+.game{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--edge);border-radius:20px;overflow:hidden;transition:border-color .15s,transform .15s}
+.game:hover{border-color:var(--acc);transform:translateY(-2px)}
+.game .body{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;flex:1}
+.game h3{margin:0;font-size:26px;font-weight:900;line-height:1.2;color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:700;line-height:1.6;padding:2px 10px;border-radius:999px;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.game p{margin:0;color:#c3c8d2;font-size:14px;line-height:1.7}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;font-weight:900;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn.play{background:var(--gold);color:#1a1300;box-shadow:0 3px 0 #a87a10;flex:1}
+.btn.play:active{transform:translateY(2px);box-shadow:none}
+.btn.sm{height:38px;padding:0 18px;font-size:14px;flex:none}
+.btn.ghost{color:var(--ink);border:1px solid var(--edge);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{border-color:var(--acc,var(--gold))}
+/* LCD art */
+.art{position:relative;height:150px;display:flex;align-items:center;justify-content:center;gap:10px;border-bottom:1px solid var(--edge);overflow:hidden}
+@media(max-width:600px){.art{height:118px}.a1 .scope{transform:scale(.8)}.lad li{height:17px;line-height:15px;font-size:11px}.lad{gap:3px}.a3 b{width:48px;height:54px;font-size:34px}}
+.a1{background:radial-gradient(120% 100% at 50% 0%,#1f4a33,#0a1410 75%)}
+.a1 .scope{width:92px;height:92px;border-radius:50%;border:3px solid #3ddc84;box-shadow:0 0 18px rgba(61,220,132,.55),inset 0 0 12px rgba(61,220,132,.25);background:radial-gradient(circle,transparent 52%,#3ddc84 53% 56%,transparent 57%);position:relative}
+.a1 .scope::before,.a1 .scope::after{content:"";position:absolute;background:#3ddc84}
+.a1 .scope::before{left:-16px;right:-16px;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,#3ddc84 0 22%,transparent 22% 78%,#3ddc84 78%)}
+.a1 .scope::after{top:-16px;bottom:-16px;left:50%;width:2px;margin-left:-1px;background:linear-gradient(180deg,#3ddc84 0 22%,transparent 22% 78%,#3ddc84 78%)}
+.a1 .bul{position:absolute;width:12px;height:12px;border-radius:50%;background:#ffb020;box-shadow:0 0 12px #ffb020;left:calc(50% + 14px);top:calc(50% - 20px)}
+.a2{background:radial-gradient(110% 90% at 70% 30%,#4a0d18,#0a0405 75%)}
+.lad{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;width:132px}
+.lad li{height:21px;border-radius:5px;border:1px solid #4a2128;background:#1e0e11;color:#8c6a6e;font:900 12px/19px "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;text-align:center}
+.lad li.on{background:#d3122a;border-color:#ff4d5e;color:#fff;box-shadow:0 0 14px rgba(255,77,94,.7)}
+.a3{background:radial-gradient(110% 90% at 50% 20%,#23306e,#080a1a 75%)}
+.a3 b{width:56px;height:62px;border-radius:9px;background:#2f6bff;border:3px solid #fff;color:#fff;display:grid;place-items:center;font:900 40px/1 "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;box-shadow:0 0 16px rgba(111,155,255,.6)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:0;list-style:none;counter-reset:st}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{position:relative;background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:16px 18px 16px 62px;font-size:14px;color:#c9cdd6;line-height:1.7}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#1a1300;font-weight:900;display:grid;place-items:center;font-size:16px;line-height:1}
+.steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+/* link rows */
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.rows{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--edge);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.row:hover{border-color:var(--c,var(--gold))}
+.row i{flex:none;width:10px;align-self:stretch;min-height:40px;border-radius:5px;background:var(--c,var(--gold))}
+.row b{display:block;font-size:16px;font-weight:900;line-height:1.4}
+.row small{display:block;font-size:13px;color:var(--dim);line-height:1.6}
+.row em{margin-left:auto;font-style:normal;font-weight:900;color:var(--dim)}
+/* documents */
+.doc{max-width:800px;padding-block:28px 8px}
+.doc .crumb{padding:0}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--dim);margin:0 0 14px;padding:0;list-style:none}
+.crumb li+li::before{content:"›";margin-right:6px;color:#5d6372}
+.crumb a{color:var(--dim);text-decoration:none}.crumb a:hover{color:var(--gold)}
+.doc h1{font-size:clamp(28px,6vw,38px);font-weight:900;line-height:1.2;margin:0 0 12px;color:var(--acc,var(--ink))}
+.doc .lead{font-size:17px;color:#d6d9e0}
+.doc h2{font-size:20px;font-weight:900;margin:36px 0 10px;padding-left:12px;border-left:4px solid var(--acc,var(--gold));line-height:1.4}
 .doc p,.doc li{color:#d6d9e0}
+.doc ol,.doc ul{padding-left:1.4em}.doc li{margin:4px 0}
+.doc li b{color:var(--ink)}
+.scroll{overflow-x:auto;border:1px solid var(--edge);border-radius:12px;margin:10px 0 6px}
+.doc table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+.doc th,.doc td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--edge)}
+.doc tr:last-child td{border-bottom:0}
+.doc th{background:#252a35;white-space:nowrap;font-weight:700;color:var(--ink)}
+.doc tbody tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+.playbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0;padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--edge)}
+.playbox span{flex:1;min-width:12em;font-size:14px;color:var(--dim)}
+.playbox .btn{flex:none}
+.card-doc{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:6px 20px 16px;margin-top:16px}
 </style>
 </head><body>
-<header class="sitebar"><a href="./index.html">打ちどころスロット</a><span></span></header>
-<main class="in doc"><h1>解説一覧</h1><ul class="toc"><li><a href="./guide-basics.html">パチスロ用語と目押し入門</a> — 滑り・引き込み・ビタ押し・押し順など基礎知識</li><li><a href="./guide-sogeki.html">狙撃CZの解説</a> — サークル加算・バレット位置・告知</li><li><a href="./guide-kuraitsuki.html">喰らいつきCZの解説</a> — テーブル・昇格・演出期待度</li><li><a href="./guide-tokugawa.html">徳川高確率の解説</a> — 上乗せ振り分け・狙え・喝の法則</li></ul></main>
-<footer class="sitefoot"><p>本作は実在の遊技機を参考にした無料のファンメイド・シミュレーターで、各メーカー・権利者とは関係ありません。メダル・景品・換金は一切ありません。</p><p><a href="./index.html">トップ</a><a href="./guide.html">解説</a><a href="./about.html">運営者情報・お問い合わせ</a><a href="./privacy.html">プライバシーポリシー</a></p></footer>
+<header class="s-head"><div class="s-wrap"><a class="s-logo" href="./index.html"><i class="s-mark"><b></b><b></b><b></b></i>打ちどころスロット</a><nav class="s-nav"><a href="./index.html#games">ゲーム</a><a href="./guide.html" aria-current="page">解説</a></nav></div></header>
+<main class="in doc"><ol class="crumb"><li><a href="./index.html">トップ</a></li><li>解説</li></ol><h1>解説一覧</h1><p class="lead">各ゲームのルールや出目の法則、パチスロ用語をまとめています。</p><div class="rows"><a class="row" href="./guide-basics.html" style="--c:#ffc23d"><i></i><span><b>パチスロ用語と目押し入門</b><small>滑り・引き込み・ビタ押し・押し順など基礎知識</small></span><em>→</em></a><a class="row" href="./guide-sogeki.html" style="--c:#3ddc84"><i></i><span><b>狙撃CZの解説</b><small>サークル加算・バレット位置・告知</small></span><em>→</em></a><a class="row" href="./guide-kuraitsuki.html" style="--c:#ff4d5e"><i></i><span><b>喰らいつきCZの解説</b><small>テーブル・昇格・演出期待度</small></span><em>→</em></a><a class="row" href="./guide-tokugawa.html" style="--c:#6f9bff"><i></i><span><b>徳川高確率の解説</b><small>上乗せ振り分け・狙え・喝の法則</small></span><em>→</em></a></div></main>
+<footer class="s-foot"><div class="s-wrap"><a class="s-logo" href="./index.html"><i class="s-mark"><b></b><b></b><b></b></i>打ちどころスロット</a><nav class="s-fnav"><a href="./index.html">トップ</a><a href="./guide.html">解説</a><a href="./about.html">運営者情報・お問い合わせ</a><a href="./privacy.html">プライバシーポリシー</a></nav><p class="s-note">本作は実在の遊技機を参考にした無料のファンメイド・シミュレーターで、各メーカー・権利者とは関係ありません。メダル・景品・換金は一切ありません。</p><p class="s-copy">© 2026 打ちどころスロット</p></div></footer>
 </body></html>
