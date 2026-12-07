@@ -216,8 +216,10 @@ const REELS=['ZCSBRXCSBRACSBRKSSBR','SXSBRCKCBRSASBRCZSBR','SRXBSCRKBCSRABSCRZBC
 const N=20,LINES=[[0,0,0],[1,1,1],[2,2,2],[0,1,2],[2,1,0]],ALL=[0,1,2,3,4];
 const SYM={B:['emo','🟨'],R:['emo','🟦'],C:['emo','🟥'],S:['emo','🟩'],X:['w7 bar','BAR'],A:['w7 ao','7'],K:['w7 katsu','喝'],Z:['blank','']};
 const WANT={rep:{seqs:['RRR'],lines:[1]},bell:{seqs:['BBB'],lines:[0]},wsui:{seqs:['SSS'],lines:[3]},ssui:{seqs:['SSS'],lines:[0]},
-  ao:{seqs:['AAA','KKK'],lines:ALL},wcm:{cells:[[0,0,'B'],[1,1,'B']]},scm:{cells:[[0,0,'S'],[1,0,'S']],brk:[2,0,'S']}};
+  ao:{seqs:['AAA','KKK'],lines:ALL},wcm:{cells:[[0,0,'B'],[1,1,'B'],[2,0,'B']]},scm:{cells:[[0,0,'S'],[1,0,'S']],brk:[2,0,'S']}};
 const PAY=['RRR','BBB','SSS','AAA','KKK'];
+/* 左リール「喝」狙い時の停止形（1geki）：弱チェ＝中中リプ・右中リプ、強チェ＝中中リプ・右上リプ、リプ＝右下がり */
+const KAIM={rep:{seqs:['RRR'],lines:[3]},wch:{cells:[[1,1,'R'],[2,1,'R']]},sch:{cells:[[1,1,'R'],[2,0,'R']]}};
 
 const mod=(a,n)=>((a%n)+n)%n;
 const pick=t=>{let r=Math.random()*t.reduce((a,b)=>a+b[1],0);for(const[k,p]of t){if(r<p)return k;r-=p}return t[t.length-1][0]};
@@ -236,27 +238,32 @@ const S={phase:'idle',g:0,used:0,add:0,bb:0,flag:null,order:[],grid:[null,null,n
 function score(i,w){
   const g=S.grid.slice();g[i]=w;
   const st=[0,1,2].filter(j=>g[j]);let s=0;
-  const f=S.flag,want=WANT[f];let best=0;
+  const f=S.flag,want=(S.kAim&&KAIM[f])||WANT[f];let best=0;
   LINES.forEach((L,li)=>{
     const cells=[0,1,2].map(j=>g[j]?g[j][L[j]]:null);
-    if(st.length===3){const p=cells.join('');for(const q of PAY)if(p===q&&!(want&&want.seqs&&want.seqs.includes(q)&&want.lines.includes(li))&&!(f==='wcm'&&q==='BBB'&&li===3))s-=300}
+    if(st.length===3){const p=cells.join('');for(const q of PAY)if(p===q&&!(want&&want.seqs&&want.seqs.includes(q)&&want.lines.includes(li)))s-=300}
     if(want&&want.seqs&&want.lines.includes(li))for(const q of want.seqs)if(st.every(j=>cells[j]===q[j]))best=Math.max(best,st.length*10+(f==='ao'?(st.length===3?400:st.length*30):0));  /* 青7揃いは揃えることを最優先 */
   });
   s+=best;
-  if(want&&want.cells){for(const[j,r,c]of want.cells)if(g[j]&&g[j][r]===c)s+=10}
+  if(want&&want.cells){const wt=S.kAim&&KAIM[f]===want?60:10;for(const[j,r,c]of want.cells)if(g[j]&&g[j][r]===c)s+=wt}
   if(want&&want.brk){const[j,r,c]=want.brk;if(g[j]&&g[j][r]===c)s-=300}
   /* 左中の上段ベル・中段リプのダブルテンパイはリプかベルの2確（ほかの役では出さない） */
   if(g[0]&&g[1]&&(g[0][0]==='B'&&g[1][0]==='B'||g[0][1]==='R'&&g[1][1]==='R')&&f!=='rep'&&f!=='bell')s-=300;
+  if(i===0&&S.kAim){const kr=w.indexOf('K');  /* 喝上段＝強レア役1確、喝中段＝小役以上濃厚 */
+    if(kr===0)s+=STRONG.includes(f)?200:-500;
+    if(kr===1)s+=f==='haz'?-500:STRONG.includes(f)?50:100;
+  }
   if(i===0){
     const rows=[0,1,2].filter(r=>w[r]==='C');
-    if(!CHERRY.includes(f)&&f!=='ao'&&!(f==='scm'&&S.cut&&!rows.includes(0)&&!rows.includes(2))){if(rows.length)s-=300}  /* 青7揃いは左のチェリー隣接を許可 */
+    if(S.kAim){}  /* 喝狙い時は左にチェリーを引き込まない */
+    else if(!CHERRY.includes(f)&&f!=='ao'&&!(f==='scm'&&S.cut&&!rows.includes(0)&&!rows.includes(2))){if(rows.length)s-=300}  /* 青7揃いは左のチェリー隣接を許可 */
     else{if(rows.includes(2))s+=60;if(rows.includes(0))s+=10;if(rows.includes(1)&&!(S.cut&&f==='sch'))s-=40;if(!rows.length&&f!=='ao')s-=200}  /* チェリーは左下段が基本、必ず停止 */
     if(f==='scm'&&S.cut&&rows.includes(1)){}
     if(w[0]==='S'&&!RARE.includes(f))s-=300;
   }
   if(i===2){
     if(f==='wch'&&w[1]==='B')s+=40;
-    if(f==='wcm'){if(w[2]==='B')s+=12;else if(w[0]==='B')s+=10}  /* 弱チャンス目：右下がりベル、届かなければベル小V */
+    if(f==='wcm'&&w[0]==='B')s+=12;  /* 弱チャンス目：ベル小V（左上・中中・右上） */
     if(f==='sch'&&'AXKZ'.includes(w[1]))s+=40;
     if(S.cut&&S.aRow!==null&&(f==='ao'||RARE.includes(f))){const r=w.indexOf('A');if(r===S.aRow)s+=60;else if(r>=0&&f!=='ao')s-=20}
   }
@@ -290,7 +297,7 @@ const windowAt=(i,t)=>[0,1,2].map(r=>REELS[i][mod(t+r,N)]);
 function chooseSlip(i,base){
   const rest=[0,1,2].filter(j=>j!==i&&!S.grid[j]);let bk=0,bs=-1e9;
   /* 青7揃いは最大10コマ滑り。チェリー系の左リールもチェリーを必ず引き込む */
-  const maxK=S.flag==='ao'||(i===0&&(CHERRY.includes(S.flag)||(S.flag==='scm'&&S.cut)))?10:4;
+  const maxK=S.flag==='ao'||(i===0&&!S.kAim&&(CHERRY.includes(S.flag)||(S.flag==='scm'&&S.cut)))?10:4;
   for(let k=0;k<=maxK;k++){
     const w=windowAt(i,base-k);let v=score(i,w);
     /* 最後の1リールがどこで押されても困らないよう、押し位置ごとの最善の平均で先読み */
@@ -301,7 +308,9 @@ function chooseSlip(i,base){
 }
 function pressStop(i,force){
   const r=reel[i];if(r.state!=='spin')return;
-  const fl=Math.floor(r.f),base=force===undefined?fl:fl-mod(fl-force,N),bk=chooseSlip(i,base);
+  const fl=Math.floor(r.f),base=force===undefined?fl:fl-mod(fl-force,N);
+  if(i===0&&!S.order.length)S.kAim=S.flag!=='ao'&&[0,1,2,3,4].some(k=>{const w=windowAt(0,base-k);return w[0]==='K'||w[1]==='K'});
+  const bk=chooseSlip(i,base);
   r.target=base-bk;r.state='stopping';S.grid[i]=windowAt(i,r.target);S.order.push(i);
   $('s'+i).disabled=true;
 }
@@ -329,7 +338,7 @@ function lever(){
   if(!S.bet){S.bet=true;setLbl();return}
   S.bet=false;setLbl();
   const carry=S.carry;S.carry=false;
-  S.flag=carry?'ao':drawFlag();S.order=[];S.grid=[null,null,null];  /* 青7を取りこぼしたら次ゲームも青7揃い（Gは減らない） */
+  S.flag=carry?'ao':drawFlag();S.order=[];S.kAim=false;S.grid=[null,null,null];  /* 青7を取りこぼしたら次ゲームも青7揃い（Gは減らない） */
   if(!carry){S.g--;S.used++}hud();
   const f=S.flag,cr=f==='ao'?CFG.cutRate.ao:RARE.includes(f)?CFG.cutRate.rare:f==='haz'?CFG.cutRate.haz:0;
   S.cut=Math.random()<cr?pick(f==='ao'?CFG.bgAo:CFG.bgOther):null;
