@@ -350,13 +350,13 @@ function stopped(){
   const f=S.flag,dbg=$('dbg').checked?NAME[f]:'';
   const aoLine=f==='ao'&&LINES.some(L=>[0,1,2].every(j=>S.grid[j][L[j]]==='A')||[0,1,2].every(j=>S.grid[j][L[j]]==='K'));
   if(f==='ao'&&!aoLine){S.carry=true;big('取りこぼし',true);sub('もう一度 青7を狙え！');hud();return}
-  if(f==='ao'){freeze();S.bb++;$('lcd').classList.remove('bb');void $('lcd').offsetWidth;$('lcd').classList.add('bb');big('徳川BB',true);sub(`徳川ビッグボーナス濃厚　${dbg}`)}
+  if(f==='ao'){S.busy=true;setTimeout(freeze,700);  /* 青7が揃ったのを見せてからフリーズ */S.bb++;$('lcd').classList.remove('bb');void $('lcd').offsetWidth;$('lcd').classList.add('bb');big('徳川BB',true);sub(`徳川ビッグボーナス濃厚　${dbg}`)}
   else if(RARE.includes(f)){
     const s=STRONG.includes(f),a=pick(s?CFG.addS:CFG.addW),gg=pick(s?CFG.gS:CFG.gW);
     S.add+=a;S.g+=gg;big(`+${a}枚`,true);sub(`+${gg}G　${dbg}`);
   }else{big(`${S.g}G`,false);sub(dbg)}
   hud();
-  if(S.g<=0){S.busy=true;setTimeout(()=>{S.busy=false;finish()},f==='ao'?3300:900)}
+  if(S.g<=0){S.busy=true;setTimeout(()=>{S.busy=false;finish()},f==='ao'?4000:900)}
 }
 function freeze(){
   const z=$('frz');z.classList.remove('on');void z.offsetWidth;z.classList.add('on');
