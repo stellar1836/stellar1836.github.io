@@ -240,7 +240,7 @@ function score(i,w){
   LINES.forEach((L,li)=>{
     const cells=[0,1,2].map(j=>g[j]?g[j][L[j]]:null);
     if(st.length===3){const p=cells.join('');for(const q of PAY)if(p===q&&!(want&&want.seqs&&want.seqs.includes(q)&&want.lines.includes(li))&&!(f==='wcm'&&q==='BBB'&&li===3))s-=300}
-    if(want&&want.seqs&&want.lines.includes(li))for(const q of want.seqs)if(st.every(j=>cells[j]===q[j]))best=Math.max(best,st.length*10);
+    if(want&&want.seqs&&want.lines.includes(li))for(const q of want.seqs)if(st.every(j=>cells[j]===q[j]))best=Math.max(best,st.length*10+(f==='ao'?(st.length===3?400:st.length*30):0));  /* 青7揃いは揃えることを最優先 */
   });
   s+=best;
   if(want&&want.cells){for(const[j,r,c]of want.cells)if(g[j]&&g[j][r]===c)s+=10}
@@ -320,16 +320,17 @@ function flash(r){r.el.classList.remove('fl');void r.el.offsetWidth;r.el.classLi
 /* 流れ */
 function setLbl(){$('lever').textContent=S.bet?'LEVER':'MAX BET'}
 function start(){
-  S.phase='play';S.g=CFG.startG;S.used=0;S.add=0;S.bb=0;S.bet=true;setLbl();
+  S.phase='play';S.carry=false;S.g=CFG.startG;S.used=0;S.add=0;S.bb=0;S.bet=true;setLbl();
   $('lcd').className='lcd';hud();big('徳川高確率',true);sub('レア役で上乗せ、青7揃いで徳川BB');
 }
 function lever(){
   if(S.phase==='idle'||S.phase==='done'){start();return}
-  if(reel.some(r=>r.state!=='stop')||S.busy||S.g<=0)return;  /* 残り0Gなら終了待ち */
+  if(reel.some(r=>r.state!=='stop')||S.busy||(S.g<=0&&!S.carry))return;  /* 残り0Gなら終了待ち */
   if(!S.bet){S.bet=true;setLbl();return}
   S.bet=false;setLbl();
-  S.flag=drawFlag();S.order=[];S.grid=[null,null,null];
-  S.g--;S.used++;hud();
+  const carry=S.carry;S.carry=false;
+  S.flag=carry?'ao':drawFlag();S.order=[];S.grid=[null,null,null];  /* 青7を取りこぼしたら次ゲームも青7揃い（Gは減らない） */
+  if(!carry){S.g--;S.used++}hud();
   const f=S.flag,cr=f==='ao'?CFG.cutRate.ao:RARE.includes(f)?CFG.cutRate.rare:f==='haz'?CFG.cutRate.haz:0;
   S.cut=Math.random()<cr?pick(f==='ao'?CFG.bgAo:CFG.bgOther):null;
   S.aRow=null;S.flashPlan=[false,false,false];
@@ -347,6 +348,8 @@ function lever(){
 function stopped(){
   $('cut').className='cut';
   const f=S.flag,dbg=$('dbg').checked?NAME[f]:'';
+  const aoLine=f==='ao'&&LINES.some(L=>[0,1,2].every(j=>S.grid[j][L[j]]==='A')||[0,1,2].every(j=>S.grid[j][L[j]]==='K'));
+  if(f==='ao'&&!aoLine){S.carry=true;big('取りこぼし',true);sub('もう一度 青7を狙え！');hud();return}
   if(f==='ao'){freeze();S.bb++;$('lcd').classList.remove('bb');void $('lcd').offsetWidth;$('lcd').classList.add('bb');big('徳川BB',true);sub(`徳川ビッグボーナス濃厚　${dbg}`)}
   else if(RARE.includes(f)){
     const s=STRONG.includes(f),a=pick(s?CFG.addS:CFG.addW),gg=pick(s?CFG.gS:CFG.gW);
@@ -439,6 +442,6 @@ addEventListener('keydown',e=>{
 }
 </script>
 
-<section class="s-more"><div class="s-wrap"><h2>ほかの打ちどころ</h2><div class="s-mini"><a href="./sogeki.html" style="--c:#3ddc84"><i></i><span><b>狙撃CZ</b><small>サークルを集めてバレットを撃ち抜け</small></span><em>→</em></a><a href="./kuraitsuki.html" style="--c:#ff4d5e"><i></i><span><b>喰らいつきCZ</b><small>小役ではしごを駆け上がれ</small></span><em>→</em></a></div></div></section>
+<section class="s-more"><div class="s-wrap"><h2>ほかの打ちどころ</h2><div class="s-mini"><a href="./sogeki.html" style="--c:#3ddc84"><i></i><span><b>狙撃CZ</b><small>サークルを集めてバレットを撃ち抜け</small></span><em>→</em></a><a href="./kuraitsuki.html" style="--c:#ff4d5e"><i></i><span><b>喰らいつきCZ</b><small>小役で報酬をアップさせろ</small></span><em>→</em></a></div></div></section>
 <footer class="s-foot"><div class="s-wrap"><a class="s-logo" href="./index.html"><i class="s-mark"><b></b><b></b><b></b></i>打ちどころスロット</a><nav class="s-fnav"><a href="./index.html">トップ</a><a href="./guide.html">解説</a><a href="./about.html">運営者情報・お問い合わせ</a><a href="./privacy.html">プライバシーポリシー</a></nav><p class="s-note">本作は実在の遊技機を参考にした無料のファンメイド・シミュレーターで、各メーカー・権利者とは関係ありません。メダル・景品・換金は一切ありません。</p><p class="s-copy">© 2026 打ちどころスロット</p></div></footer>
 </body></html>
